@@ -5,13 +5,9 @@ import time
 
 import httpx
 
-from .base import NS, GenerationResult, ModelInfo
+from .base import NS, GenerationResult, ModelInfo, BackendError
 
 DEFAULT_URL = "http://localhost:11434"
-
-
-class BackendError(RuntimeError):
-    """Raised when the backend is unreachable or returns an error."""
 
 
 class OllamaBackend:
@@ -115,5 +111,7 @@ class OllamaBackend:
             r = self._client.post(path, json=payload)
             r.raise_for_status()
             return r.json()
+        except httpx.ConnectError as e:
+            raise BackendError("Cannot reach Ollama. Is it running? (try: ollama serve)") from e
         except httpx.HTTPError as e:
             raise BackendError(f"HTTP error talking to Ollama: {e}") from e

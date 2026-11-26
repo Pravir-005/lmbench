@@ -5,6 +5,9 @@ from typing import Protocol
 
 NS = 1_000_000_000  # Ollama reports durations in nanoseconds
 
+class BackendError(RuntimeError):
+    """Raised when a backend is unreachable or returns an error."""
+
 
 @dataclass(frozen=True)
 class ModelInfo:
@@ -35,5 +38,7 @@ class Backend(Protocol):
     def generate(self, model: str, prompt: str, *, num_ctx: int | None = None,
                  num_predict: int = 128, seed: int = 42,
                  temperature: float = 0.0) -> GenerationResult: ...
-
+    
+    def running(self) -> list[dict]: ... 
+    
     def unload(self, model: str) -> None: ...

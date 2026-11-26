@@ -1,0 +1,47 @@
+{
+  "lmbench_version": "0.1.0",
+  "timestamp": "2026-11-26T10:59:00+00:00",
+  "hardware": {
+    "os": "Linux 7.3.5-arch1-1",
+    "cpu": "AMD Ryzen 7 7435HS",
+    "cpu_cores_physical": 8,
+    "cpu_threads": 16,
+    "ram_total_gb": 23.15,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 3050 A Laptop GPU",
+        "vram_total_gb": 4.0
+      }
+    ]
+  },
+  "backend": {
+    "name": "ollama",
+    "version": "0.32.3"
+  },
+  "results": [
+    {
+      "model": "qwen2.5:7b",
+      "speed": {
+        "model": "qwen2.5:7b",
+        "runs": 3,
+        "gen_tps_median": 11.973648245271205,
+        "gen_tps_min": 11.3948832701036,
+        "gen_tps_max": 12.233378064807658,
+        "prompt_tps_median": 643.1710715944687,
+        "ttft_s_median": 0.26613838999764994,
+        "load_s_cold": 3.475543881,
+        "output_tokens": 128
+      },
+      "memory": {
+        "peak_ram_gb": 0.36,
+        "peak_vram_gb": 1.75,
+        "samples": 194
+      },
+      "offload": {
+        "total_gb": 4.77,
+        "vram_gb": 1.59,
+        "offload_pct": 66.7
+      }
+    }
+  ]
+}
