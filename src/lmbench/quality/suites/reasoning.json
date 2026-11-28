@@ -1,0 +1,20 @@
+{
+  "suite": "reasoning",
+  "tasks": [
+    {"id": "reasoning-1", "grader": "exact",
+     "prompt": "A train travels 60 km in 1.5 hours. At the same speed, how far does it travel in 4 hours? Think briefly, then finish with a final line exactly like: Answer: <number>",
+     "spec": {"kind": "number", "answers": [160]}},
+    {"id": "reasoning-2", "grader": "exact",
+     "prompt": "A box has 5 red balls and 3 blue balls. How many red balls must be added so that exactly 75% of the balls in the box are red? Think briefly, then finish with a final line exactly like: Answer: <number>",
+     "spec": {"kind": "number", "answers": [4]}},
+    {"id": "reasoning-3", "grader": "exact",
+     "prompt": "Tom is taller than Sam. Sam is taller than Lee. Who is the shortest? Finish with a final line exactly like: Answer: <name>",
+     "spec": {"kind": "text", "answers": ["lee"]}},
+    {"id": "reasoning-4", "grader": "exact",
+     "prompt": "What is the next number in the sequence 2, 6, 12, 20, 30? Think briefly, then finish with a final line exactly like: Answer: <number>",
+     "spec": {"kind": "number", "answers": [42]}},
+    {"id": "reasoning-5", "grader": "exact",
+     "prompt": "Which of these numbers is the largest? A) 0.7  B) 0.07  C) 0.699  D) 0.71. Finish with a final line exactly like: Answer: <letter>",
+     "spec": {"kind": "choice", "answers": ["d"]}}
+  ]
+}

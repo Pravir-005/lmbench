@@ -1,0 +1,23 @@
+{
+  "suite": "json",
+  "tasks": [
+    {"id": "json-1", "grader": "json",
+     "prompt": "Extract the data from this text as a JSON object with keys name (string), age (integer) and city (string). Return only the JSON.\n\nText: Maria Lopez, 34, moved to Lisbon last spring.",
+     "spec": {"type": "object", "fields": {"name": "string", "age": "integer", "city": "string"},
+              "expected": {"name": "Maria Lopez", "age": 34, "city": "Lisbon"}}},
+    {"id": "json-2", "grader": "json",
+     "prompt": "Return a JSON array containing the first five prime numbers in ascending order. Return only the JSON.",
+     "spec": {"type": "array", "expected": [2, 3, 5, 7, 11]}},
+    {"id": "json-3", "grader": "json",
+     "prompt": "Convert this order into a JSON object with keys item (string), quantity (integer) and price (number, price per item). Return only the JSON.\n\nOrder: 4 notebooks at 2.5 each",
+     "spec": {"type": "object", "fields": {"item": "string", "quantity": "integer", "price": "number"},
+              "expected": {"quantity": 4, "price": 2.5}}},
+    {"id": "json-4", "grader": "json",
+     "prompt": "Return a JSON object with boolean keys is_even and is_prime describing the number 7. Return only the JSON.",
+     "spec": {"type": "object", "fields": {"is_even": "boolean", "is_prime": "boolean"},
+              "expected": {"is_even": false, "is_prime": true}}},
+    {"id": "json-5", "grader": "json",
+     "prompt": "Return a JSON object with a single key \"sorted\" whose value is this list sorted in ascending order: [9, 2, 7, 4]. Return only the JSON.",
+     "spec": {"type": "object", "fields": {"sorted": "array"}, "expected": {"sorted": [2, 4, 7, 9]}}}
+  ]
+}

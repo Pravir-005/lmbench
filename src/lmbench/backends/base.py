@@ -30,14 +30,15 @@ class GenerationResult:
     prompt_eval_s: float
     eval_s: float
     ttft_s: float | None   # wall-clock time to first streamed token
+    done_reason: str | None = None   # Ollama: 'stop' (finished) or 'length' (hit num_predict)
 
 
 class Backend(Protocol):
     def list_models(self) -> list[ModelInfo]: ...
 
     def generate(self, model: str, prompt: str, *, num_ctx: int | None = None,
-                 num_predict: int = 128, seed: int = 42,
-                 temperature: float = 0.0) -> GenerationResult: ...
+                num_predict: int = 128, seed: int = 42,
+                temperature: float = 0.0, think: bool | None = None) -> GenerationResult: ...
     
     def running(self) -> list[dict]: ... 
     

@@ -1,0 +1,31 @@
+{
+  "suite": "coding",
+  "tasks": [
+    {"id": "coding-1", "grader": "code",
+     "prompt": "Write a Python function `is_palindrome(s)` that returns True if the string s reads the same forwards and backwards, ignoring upper/lower case, otherwise False. Reply with only the code in a ```python block.",
+     "spec": {"function": "is_palindrome", "tests": [
+       {"args": ["Racecar"], "expected": true}, {"args": ["hello"], "expected": false},
+       {"args": [""], "expected": true}, {"args": ["Aa"], "expected": true}, {"args": ["ab"], "expected": false}]}},
+    {"id": "coding-2", "grader": "code",
+     "prompt": "Write a Python function `fizzbuzz(n)` that returns a list of strings for the numbers 1 to n: \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5, \"FizzBuzz\" for multiples of both, otherwise the number as a string. Reply with only the code in a ```python block.",
+     "spec": {"function": "fizzbuzz", "tests": [
+       {"args": [1], "expected": ["1"]},
+       {"args": [5], "expected": ["1", "2", "Fizz", "4", "Buzz"]},
+       {"args": [15], "expected": ["1", "2", "Fizz", "4", "Buzz", "Fizz", "7", "8", "Fizz", "Buzz", "11", "Fizz", "13", "14", "FizzBuzz"]}]}},
+    {"id": "coding-3", "grader": "code",
+     "prompt": "Write a Python function `second_largest(nums)` that returns the second largest distinct value in a list of numbers, or None if there are fewer than two distinct values. Reply with only the code in a ```python block.",
+     "spec": {"function": "second_largest", "tests": [
+       {"args": [[5, 3, 9, 1]], "expected": 5}, {"args": [[2, 2]], "expected": null},
+       {"args": [[7]], "expected": null}, {"args": [[1, 2]], "expected": 1}, {"args": [[4, 4, 3]], "expected": 3}]}},
+    {"id": "coding-4", "grader": "code",
+     "prompt": "Write a Python function `count_vowels(s)` that returns how many vowels (a, e, i, o, u, in either case) the string s contains. Reply with only the code in a ```python block.",
+     "spec": {"function": "count_vowels", "tests": [
+       {"args": ["hello"], "expected": 2}, {"args": ["AEIOU"], "expected": 5}, {"args": ["rhythm"], "expected": 0},
+       {"args": [""], "expected": 0}, {"args": ["Programming"], "expected": 3}]}},
+    {"id": "coding-5", "grader": "code",
+     "prompt": "Write a Python function `flatten(lists)` that takes a list of lists and returns a single list with all the items in order (one level of nesting only). Reply with only the code in a ```python block.",
+     "spec": {"function": "flatten", "tests": [
+       {"args": [[[1, 2], [3], []]], "expected": [1, 2, 3]}, {"args": [[]], "expected": []},
+       {"args": [[[1], [2], [3]]], "expected": [1, 2, 3]}, {"args": [[["a"], ["b", "c"]]], "expected": ["a", "b", "c"]}]}}
+  ]
+}

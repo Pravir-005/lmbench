@@ -1,0 +1,20 @@
+{
+  "suite": "instruct",
+  "tasks": [
+    {"id": "instruct-1", "grader": "rules",
+     "prompt": "Write exactly 3 bullet points about the benefits of sleep. Start each bullet with \"- \". Output nothing except the bullets.",
+     "spec": {"rules": [{"type": "bullets", "count": 3}]}},
+    {"id": "instruct-2", "grader": "rules",
+     "prompt": "Write one short sentence about cats that does not contain the word \"the\". Use at most 25 words.",
+     "spec": {"rules": [{"type": "not_word", "value": "the"}, {"type": "max_words", "value": 25}, {"type": "sentences", "count": 1}]}},
+    {"id": "instruct-3", "grader": "rules",
+     "prompt": "In all lowercase letters and at most 20 words, explain why the sky is blue.",
+     "spec": {"rules": [{"type": "lowercase"}, {"type": "max_words", "value": 20}]}},
+    {"id": "instruct-4", "grader": "rules",
+     "prompt": "Suggest a title for a blog post about gardening. Output only the title, wrapped in double quotes, on a single line.",
+     "spec": {"rules": [{"type": "starts_with", "value": "\""}, {"type": "ends_with", "value": "\""}, {"type": "max_lines", "value": 1}]}},
+    {"id": "instruct-5", "grader": "rules",
+     "prompt": "Name 4 fruits as a single comma-separated line, in alphabetical order. Output nothing else.",
+     "spec": {"rules": [{"type": "comma_list", "count": 4, "sorted": true}]}}
+  ]
+}

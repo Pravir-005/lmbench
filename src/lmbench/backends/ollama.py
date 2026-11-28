@@ -43,13 +43,15 @@ class OllamaBackend:
 
     # ---- generation ------------------------------------------------------
     def generate(self, model: str, prompt: str, *, num_ctx: int | None = None,
-                 num_predict: int = 128, seed: int = 42,
-                 temperature: float = 0.0) -> GenerationResult:
+                num_predict: int = 128, seed: int = 42,
+                temperature: float = 0.0, think: bool | None = None) -> GenerationResult:
         options: dict = {"temperature": temperature, "seed": seed, "num_predict": num_predict}
         if num_ctx:
             options["num_ctx"] = num_ctx
         payload = {"model": model, "prompt": prompt, "stream": True, "options": options}
-
+        if think is not None:
+            payload["think"]=think 
+            
         text_parts: list[str] = []
         final: dict = {}
         ttft: float | None = None
@@ -89,6 +91,7 @@ class OllamaBackend:
             prompt_eval_s=final.get("prompt_eval_duration", 0) / NS,
             eval_s=final.get("eval_duration", 0) / NS,
             ttft_s=ttft,
+            done_reason=final.get("done_reason"),
         )
 
     def unload(self, model: str) -> None:

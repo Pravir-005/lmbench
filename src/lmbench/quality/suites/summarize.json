@@ -1,0 +1,27 @@
+{
+  "suite": "summarize",
+  "tasks": [
+    {"id": "summarize-1", "grader": "rules",
+     "prompt": "Summarize in at most 35 words:\n\nThe city council voted on Tuesday to approve a new bike lane network covering 40 kilometres. Construction begins in March and is expected to cost 12 million dollars. Supporters say it will cut traffic; some shop owners worry about lost parking.",
+     "spec": {"rules": [{"type": "max_words", "value": 35}, {"type": "contains", "value": "40"},
+                        {"type": "contains", "value": "march"}, {"type": "contains_any", "values": ["12 million", "12m", "12,000,000"]}]}},
+    {"id": "summarize-2", "grader": "rules",
+     "prompt": "Summarize in at most 30 words:\n\nMarie Curie won the Nobel Prize in Physics in 1903 and the Nobel Prize in Chemistry in 1911. She discovered polonium and radium. She remains the only person to win Nobel Prizes in two different sciences.",
+     "spec": {"rules": [{"type": "max_words", "value": 30}, {"type": "contains", "value": "1903"},
+                        {"type": "contains", "value": "1911"}, {"type": "contains", "value": "radium"}]}},
+    {"id": "summarize-3", "grader": "rules",
+     "prompt": "Summarize this review in exactly one sentence:\n\nI bought this blender last month. It is powerful and crushes ice easily, but it is very loud and the lid is hard to remove. Overall I would give it four out of five stars.",
+     "spec": {"rules": [{"type": "sentences", "count": 1}, {"type": "contains_any", "values": ["loud", "noisy", "noise"]}, 
+                        {"type": "contains_any", "values": ["four", "4"]}]}},
+    {"id": "summarize-4", "grader": "rules",
+     "prompt": "List the action items and the changed date from these notes in at most 40 words:\n\nMeeting notes: Alice will send the budget draft by Friday. Bob is responsible for booking the venue. The launch date was moved from June 5 to June 12.",
+     "spec": {"rules": [{"type": "max_words", "value": 40}, {"type": "contains", "value": "alice"},
+                        {"type": "contains", "value": "bob"}, {"type": "contains", "value": "friday"},
+                        {"type": "contains_any", "values": ["june 12", "12 june"]}]}},
+    {"id": "summarize-5", "grader": "rules",
+     "prompt": "Summarize in at most 35 words:\n\nThe Apollo 11 mission launched on July 16, 1969. Neil Armstrong and Buzz Aldrin landed on the Moon on July 20 while Michael Collins stayed in orbit. The crew returned to Earth on July 24.",
+     "spec": {"rules": [{"type": "max_words", "value": 35}, {"type": "contains", "value": "armstrong"},
+                        {"type": "contains", "value": "1969"},
+                        {"type": "contains_any", "values": ["july 20", "20 july", "20th july"]}]}} 
+  ]
+}

@@ -16,6 +16,8 @@ from .bench.memory import MemorySampler
 from .bench.offload import offload_info
 from .bench.speed import run_speed_test
 from .hardware import detect_hardware
+from .quality.runner import run_quality
+from .quality.suites import SUITE_NAMES, load_suites
 from .results import build_report, save_report
 
 app = typer.Typer(help="Benchmark your local LLMs on your own hardware.", no_args_is_help=True)
@@ -168,3 +170,70 @@ def context(
         console.print(f"Generation speed at {ok[-1].ctx} context is {drop:.0f}% "
                       f"{'lower' if drop >= 0 else 'higher'} than at {ok[0].ctx}.")
     _save(output, backend, [{"model": model, "context": [asdict(p) for p in points]}])
+
+
+
+@app.command()
+def quality(
+    model: list[str] = typer.Option(None, "--model", "-m", help="Model(s) to test. Default: all installed."),
+    suite: str = typer.Option("all", "--suite", "-s", help=f"Comma-separated suites, or 'all': {', '.join(SUITE_NAMES)}."),
+    limit: int = typer.Option(None, "--limit", help="Max tasks per suite (use 1-2 for a quick trial)."),
+    num_predict: int = typer.Option(1024, help="Max tokens the model may write per task."), 
+    url: str = typer.Option(DEFAULT_URL, help="Ollama base URL."),
+    output: Path = typer.Option(None, "--output", "-o", help="Save results as JSON."),
+    verbose: bool = typer.Option(False, "--verbose", "-v", help="Show why tasks were not fully correct."),
+) -> None:
+    """Score models on small tasks with automatic graders (coding, json, reasoning, ...)."""
+    names = SUITE_NAMES if suite == "all" else [s.strip() for s in suite.split(",") if s.strip()]
+    try:
+        suites = load_suites(names, limit)
+    except ValueError as e:
+        raise typer.BadParameter(str(e), param_hint="--suite")
+    if "coding" in suites:
+        console.print("[yellow]Note: the coding suite runs model-generated code on this machine "
+                      "(time and memory limited, not network-isolated).[/yellow]")
+
+    backend = OllamaBackend(url)
+    try:
+        targets = model or [m.name for m in backend.list_models()]
+    except BackendError as e:
+        console.print(f"[red]{e}[/red]")
+        raise typer.Exit(1)
+    if not targets:
+        console.print("No models found. Try: ollama pull qwen2.5:7b")
+        raise typer.Exit(1)
+
+    t = Table(title="Quality (share of tasks answered correctly; partial credit counts)")
+    for col in ["Model", *suites.keys(), "overall", "time"]:
+        t.add_column(col)
+    results: list[dict] = []
+    done = []
+    for name in targets:
+        try:
+            with console.status(f"{name}: starting") as status:
+                r = run_quality(backend, name, suites, num_predict=num_predict,
+                                on_progress=lambda msg, n=name: status.update(f"{n}: {msg}"))
+            backend.unload(name)
+        except BackendError as e:
+            console.print(f"[red]{name}: {e}[/red]")
+            continue
+        done.append(r)
+        t.add_row(name, *[f"{s.score * 100:.0f}%" for s in r.suites], f"{r.overall * 100:.0f}%", f"{r.seconds:.0f}s")
+        results.append({"model": name, "quality": {
+            "overall": r.overall, "seconds": r.seconds,
+            "suites": {s.suite: asdict(s) for s in r.suites}, "tasks": [asdict(x) for x in r.tasks]}})
+    console.print(t)
+    for r in done:
+        cut = sum(x.truncated for x in r.tasks)
+        if cut:
+            console.print(f"[yellow]{r.model}: {cut} task(s) hit the {num_predict}-token limit, so the score may "
+                        f"be too low. Try --num-predict {num_predict * 2}.[/yellow]") 
+
+    if verbose:
+        for r in done:
+            bad = [x for x in r.tasks if x.score < 1.0]
+            console.print(f"\n[bold]{r.model}[/bold]: {len(bad)} task(s) not fully correct")
+            for x in bad:
+                console.print(f"  {x.task_id}: {x.score:.2f}  {x.detail}")
+                console.print(f"    [dim]{x.output[:150]!r}[/dim]")
+    _save(output, backend, results)
