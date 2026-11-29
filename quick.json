@@ -1,0 +1,416 @@
+{
+  "lmbench_version": "0.1.0",
+  "timestamp": "2026-11-29T13:57:49+00:00",
+  "hardware": {
+    "os": "Linux 7.3.5-arch1-1",
+    "cpu": "AMD Ryzen 7 7435HS",
+    "cpu_cores_physical": 8,
+    "cpu_threads": 16,
+    "ram_total_gb": 23.15,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 3050 A Laptop GPU",
+        "vram_total_gb": 4.0
+      }
+    ]
+  },
+  "backend": {
+    "name": "ollama",
+    "version": "0.32.3"
+  },
+  "results": [
+    {
+      "model": "deepseek-r1:7b",
+      "speed": {
+        "model": "deepseek-r1:7b",
+        "runs": 2,
+        "gen_tps_median": 12.865082834928467,
+        "gen_tps_min": 12.860538412469014,
+        "gen_tps_max": 12.86962725738792,
+        "prompt_tps_median": 356.2528807837771,
+        "ttft_s_median": 0.41510408749991257,
+        "load_s_cold": 3.454108728,
+        "output_tokens": 128
+      },
+      "memory": {
+        "peak_ram_gb": 0.37,
+        "peak_vram_gb": 1.94,
+        "samples": 148
+      },
+      "offload": {
+        "total_gb": 4.77,
+        "vram_gb": 1.87,
+        "offload_pct": 60.9
+      },
+      "context": [
+        {
+          "ctx": 1024,
+          "prompt_tokens": 536,
+          "gen_tps": 12.997382715777295,
+          "prompt_tps": 528.7858334958671,
+          "ttft_s": 1.360444137000286,
+          "peak_ram_gb": 0.26,
+          "peak_vram_gb": 2.07,
+          "offload_pct": 58.0,
+          "error": null
+        },
+        {
+          "ctx": 2048,
+          "prompt_tokens": 1053,
+          "gen_tps": 12.255866457876373,
+          "prompt_tps": 593.5790620934207,
+          "ttft_s": 2.1427115795004283,
+          "peak_ram_gb": 0.17,
+          "peak_vram_gb": 0.0,
+          "offload_pct": 60.7,
+          "error": null
+        }
+      ],
+      "quality": {
+        "overall": 0.95,
+        "seconds": 135.0,
+        "suites": {
+          "coding": {
+            "suite": "coding",
+            "score": 1.0,
+            "passed": 1,
+            "total": 1
+          },
+          "json": {
+            "suite": "json",
+            "score": 1.0,
+            "passed": 1,
+            "total": 1
+          },
+          "reasoning": {
+            "suite": "reasoning",
+            "score": 1.0,
+            "passed": 1,
+            "total": 1
+          },
+          "instruct": {
+            "suite": "instruct",
+            "score": 1.0,
+            "passed": 1,
+            "total": 1
+          },
+          "summarize": {
+            "suite": "summarize",
+            "score": 0.75,
+            "passed": 0,
+            "total": 1
+          }
+        },
+        "tasks": [
+          {
+            "task_id": "coding-1",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "5/5 tests passed",
+            "output": "To determine if a given string is a palindrome while ignoring case sensitivity, we can convert the entire string to lowercase and then check if it reads the same forwards and backwards.\n\n```python\ndef is_palindrome(s):\n    return s.lower() == s.lower()[::-1]\n```",
+            "seconds": 41.36,
+            "truncated": false
+          },
+          {
+            "task_id": "json-1",
+            "suite": "json",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "```json\n{\n  \"name\": \"Maria Lopez\",\n  \"age\": 34,\n  \"city\": \"Lisbon\"\n}\n```",
+            "seconds": 28.85,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-1",
+            "suite": "reasoning",
+            "score": 1.0,
+            "detail": "got '** \\\\boxed{160}', want 160",
+            "output": "To determine how far the train travels in 4 hours at the same speed:\n\n**Step 1:** Calculate the train's speed.\n\n\\[\n\\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}} = \\frac{60 \\, \\text{km}}{1.5 \\, \\text{hours}} = 40 \\, \\text{km/h}\n\\]\n\n**Step 2:** Calculate the distance traveled in 4 hours.\n\n\\[\n\\text{Distance} = \\text{Speed} \\times \\text{Time} = 40 \\, \\text{km/h} \\times 4 \\, \\text{hours} = 160 \\, ",
+            "seconds": 21.83,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-1",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "- Sleep is essential for maintaining basic bodily functions.  \n- Poor sleep can lead to increased stress levels and anxiety.  \n- Adequate sleep supports brain development, particularly in children.",
+            "seconds": 17.71,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-1",
+            "suite": "summarize",
+            "score": 0.75,
+            "detail": "failed rules: contains(march)",
+            "output": "City council approves a $12 million bike lane network covering 40 km to reduce traffic, though shop owners fear parking losses.",
+            "seconds": 25.26,
+            "truncated": false
+          }
+        ]
+      }
+    },
+    {
+      "model": "llama3.1:8b",
+      "speed": {
+        "model": "llama3.1:8b",
+        "runs": 2,
+        "gen_tps_median": 11.992636518454015,
+        "gen_tps_min": 11.98529703686003,
+        "gen_tps_max": 11.999976000048,
+        "prompt_tps_median": 419.68303864560323,
+        "ttft_s_median": 0.30462674899990816,
+        "load_s_cold": 7.483714117,
+        "output_tokens": 128
+      },
+      "memory": {
+        "peak_ram_gb": 0.07,
+        "peak_vram_gb": 0.05,
+        "samples": 167
+      },
+      "offload": {
+        "total_gb": 5.22,
+        "vram_gb": 1.92,
+        "offload_pct": 63.3
+      },
+      "context": [
+        {
+          "ctx": 1024,
+          "prompt_tokens": 543,
+          "gen_tps": 12.098295352525863,
+          "prompt_tps": 463.5106587149079,
+          "ttft_s": 1.406649942999593,
+          "peak_ram_gb": 0.24,
+          "peak_vram_gb": 2.04,
+          "offload_pct": 60.1,
+          "error": null
+        },
+        {
+          "ctx": 2048,
+          "prompt_tokens": 1060,
+          "gen_tps": 11.501638289814426,
+          "prompt_tps": 514.0673212511928,
+          "ttft_s": 2.336954865500047,
+          "peak_ram_gb": 0.09,
+          "peak_vram_gb": 0.03,
+          "offload_pct": 60.4,
+          "error": null
+        }
+      ],
+      "quality": {
+        "overall": 1.0,
+        "seconds": 31.9,
+        "suites": {
+          "coding": {
+            "suite": "coding",
+            "score": 1.0,
+            "passed": 1,
+            "total": 1
+          },
+          "json": {
+            "suite": "json",
+            "score": 1.0,
+            "passed": 1,
+            "total": 1
+          },
+          "reasoning": {
+            "suite": "reasoning",
+            "score": 1.0,
+            "passed": 1,
+            "total": 1
+          },
+          "instruct": {
+            "suite": "instruct",
+            "score": 1.0,
+            "passed": 1,
+            "total": 1
+          },
+          "summarize": {
+            "suite": "summarize",
+            "score": 1.0,
+            "passed": 1,
+            "total": 1
+          }
+        },
+        "tasks": [
+          {
+            "task_id": "coding-1",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "5/5 tests passed",
+            "output": "```python\ndef is_palindrome(s):\n    \"\"\"\n    Returns True if the string s reads the same forwards and backwards,\n    ignoring upper/lower case, otherwise False.\n    \n    Parameters:\n    s (str): The input string to check for palindrome\n    \n    Returns:\n    bool: Whether the string is a palindrome or not\n    \"\"\"\n    s = ''.join(c for c in s if c.isalnum()).lower()  # remove non-alphanumeric charact",
+            "seconds": 13.2,
+            "truncated": false
+          },
+          {
+            "task_id": "json-1",
+            "suite": "json",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "```json\n{\n  \"name\": \"Maria Lopez\",\n  \"age\": 34,\n  \"city\": \"Lisbon\"\n}\n```",
+            "seconds": 3.04,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-1",
+            "suite": "reasoning",
+            "score": 1.0,
+            "detail": "got '160', want 160",
+            "output": "To find out how far the train travels in 4 hours, we need to first determine its speed.\n\nSpeed = Distance / Time\n= 60 km / 1.5 hours\n= 40 km/h\n\nNow that we know the speed of the train is 40 km/h, we can calculate the distance it travels in 4 hours:\n\nDistance = Speed x Time\n= 40 km/h x 4 hours\n= 160 km\n\nAnswer: 160",
+            "seconds": 8.58,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-1",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "- Improves cognitive function and memory consolidation\n- Enhances physical health, including reduced inflammation and a stronger immune system\n- Supports mental well-being, reducing stress and anxiety levels",
+            "seconds": 3.73,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-1",
+            "suite": "summarize",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "City council approved a 40km bike lane network, set for construction in March at $12m, with supporters citing reduced traffic and critics worrying about lost parking spaces.",
+            "seconds": 3.39,
+            "truncated": false
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen2.5:7b",
+      "speed": {
+        "model": "qwen2.5:7b",
+        "runs": 2,
+        "gen_tps_median": 12.833979011827093,
+        "gen_tps_min": 12.831680135085513,
+        "gen_tps_max": 12.836277888568672,
+        "prompt_tps_median": 683.9664419130083,
+        "ttft_s_median": 0.2623967344998164,
+        "load_s_cold": 2.676292552,
+        "output_tokens": 128
+      },
+      "memory": {
+        "peak_ram_gb": 0.14,
+        "peak_vram_gb": 0.0,
+        "samples": 144
+      },
+      "offload": {
+        "total_gb": 4.77,
+        "vram_gb": 1.87,
+        "offload_pct": 60.9
+      },
+      "context": [
+        {
+          "ctx": 1024,
+          "prompt_tokens": 562,
+          "gen_tps": 13.062332537744934,
+          "prompt_tps": 508.26060479294836,
+          "ttft_s": 1.300630075999834,
+          "peak_ram_gb": 0.26,
+          "peak_vram_gb": 2.05,
+          "offload_pct": 58.0,
+          "error": null
+        },
+        {
+          "ctx": 2048,
+          "prompt_tokens": 1079,
+          "gen_tps": 12.396296534888005,
+          "prompt_tps": 566.7763944092686,
+          "ttft_s": 2.108847812499789,
+          "peak_ram_gb": 0.12,
+          "peak_vram_gb": 0.0,
+          "offload_pct": 60.7,
+          "error": null
+        }
+      ],
+      "quality": {
+        "overall": 1.0,
+        "seconds": 39.5,
+        "suites": {
+          "coding": {
+            "suite": "coding",
+            "score": 1.0,
+            "passed": 1,
+            "total": 1
+          },
+          "json": {
+            "suite": "json",
+            "score": 1.0,
+            "passed": 1,
+            "total": 1
+          },
+          "reasoning": {
+            "suite": "reasoning",
+            "score": 1.0,
+            "passed": 1,
+            "total": 1
+          },
+          "instruct": {
+            "suite": "instruct",
+            "score": 1.0,
+            "passed": 1,
+            "total": 1
+          },
+          "summarize": {
+            "suite": "summarize",
+            "score": 1.0,
+            "passed": 1,
+            "total": 1
+          }
+        },
+        "tasks": [
+          {
+            "task_id": "coding-1",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "5/5 tests passed",
+            "output": "```python\ndef is_palindrome(s):\n    \"\"\"\n    Check if the given string s is a palindrome, ignoring case.\n    \n    Args:\n    s (str): The input string to check.\n    \n    Returns:\n    bool: True if s is a palindrome, False otherwise.\n    \"\"\"\n    # Convert the string to lower case to make the function case-insensitive\n    s = s.lower()\n    # Initialize pointers for the start and end of the string\n    ",
+            "seconds": 19.75,
+            "truncated": false
+          },
+          {
+            "task_id": "json-1",
+            "suite": "json",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "```json\n{\"name\": \"Maria Lopez\", \"age\": 34, \"city\": \"Lisbon\"}\n```",
+            "seconds": 2.52,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-1",
+            "suite": "reasoning",
+            "score": 1.0,
+            "detail": "got '160', want 160",
+            "output": "First, calculate the speed of the train by dividing the distance traveled by the time taken:\n\n\\[ \\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}} = \\frac{60 \\text{ km}}{1.5 \\text{ hours}} = 40 \\text{ km/hour} \\]\n\nNext, use this speed to find out how far the train travels in 4 hours:\n\n\\[ \\text{Distance} = \\text{Speed} \\times \\text{Time} = 40 \\text{ km/hour} \\times 4 \\text{ hours} = 160 \\text{ km}",
+            "seconds": 12.04,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-1",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "- Improved memory consolidation and learning\n- Enhanced immune system function\n- Reduced risk of obesity and diabetes",
+            "seconds": 2.32,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-1",
+            "suite": "summarize",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "City council approved a $12M, 40km bike lane network starting March; supports see reduced traffic, while businesses fear loss of parking.",
+            "seconds": 2.9,
+            "truncated": false
+          }
+        ]
+      }
+    }
+  ]
+}

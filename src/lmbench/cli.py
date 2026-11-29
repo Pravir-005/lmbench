@@ -18,7 +18,11 @@ from .bench.speed import run_speed_test
 from .hardware import detect_hardware
 from .quality.runner import run_quality
 from .quality.suites import SUITE_NAMES, load_suites
-from .results import build_report, save_report
+from .pipeline import benchmark_model
+from .render import context_rows, ranking_rows, to_html, to_markdown, to_rich
+from .scoring import PROFILES, Constraints, default_budget, explain, rank
+from .scoring import recommend as select_models
+from .results import build_report, save_report, load_results
 
 app = typer.Typer(help="Benchmark your local LLMs on your own hardware.", no_args_is_help=True)
 console = Console()
@@ -237,3 +241,151 @@ def quality(
                 console.print(f"  {x.task_id}: {x.score:.2f}  {x.detail}")
                 console.print(f"    [dim]{x.output[:150]!r}[/dim]")
     _save(output, backend, results)
+
+
+# ----------------------------------------------------------------------------- Phase 4: run / report / recommend
+def _profile(name: str):
+    if name not in PROFILES:
+        raise typer.BadParameter(f"choose one of: {', '.join(PROFILES)}", param_hint="--profile")
+    return PROFILES[name]
+
+
+def _load(files: list[Path]):
+    try:
+        hardware, entries, warnings = load_results(files)
+    except ValueError as e:
+        raise typer.BadParameter(str(e))
+    for w in warnings:
+        console.print(f"[yellow]{w}[/yellow]")
+    return hardware, entries
+
+
+def _show_ranking(entries: dict, hardware: dict, profile, target_tps: float, max_vram: float | None):
+    ranked = rank(entries, profile, target_tps=target_tps, budget_gb=default_budget(hardware, max_vram))
+    console.print(to_rich(f"Ranking ({profile.name}: {profile.description})", *ranking_rows(ranked)))
+    ctx = context_rows(entries)
+    if ctx:
+        console.print(to_rich("Generation speed by context size (tok/s; % = share offloaded to CPU)", *ctx))
+    return ranked
+
+
+@app.command()
+def run(
+    model: list[str] = typer.Option(None, "--model", "-m", help="Model(s) to test. Default: all installed."),
+    runs: int = typer.Option(3, help="Timed speed runs per model."),
+    sizes: str = typer.Option("1024,4096", "--sizes", help="Context sizes for the context test."),
+    skip_context: bool = typer.Option(False, "--skip-context", help="Skip the context-scaling test."),
+    skip_quality: bool = typer.Option(False, "--skip-quality", help="Skip the quality suites."),
+    suite: str = typer.Option("all", "--suite", "-s", help="Quality suites to run (comma-separated) or 'all'."),
+    limit: int = typer.Option(None, "--limit", help="Max quality tasks per suite."),
+    quick: bool = typer.Option(False, "--quick", help="Fast trial: 2 runs, 1 task per suite, small contexts."),
+    profile: str = typer.Option("balanced", "--profile", "-p", help=f"Ranking profile: {', '.join(PROFILES)}."),
+    target_tps: float = typer.Option(30.0, help="Tokens/sec that counts as full speed score."),
+    url: str = typer.Option(DEFAULT_URL, help="Ollama base URL."),
+    output: Path = typer.Option(Path("lmbench-results.json"), "--output", "-o", help="Where to save results."),
+) -> None:
+    """Benchmark every model (speed, memory, context, quality), save the results and rank them."""
+    prof = _profile(profile)
+    if quick:
+        runs, limit, sizes = 2, limit or 1, "1024,2048"
+    try:
+        ctx_sizes = [] if skip_context else [int(x) for x in sizes.split(",") if x.strip()]
+    except ValueError:
+        raise typer.BadParameter("use whole numbers separated by commas", param_hint="--sizes")
+    if ctx_sizes and min(ctx_sizes) < 256:
+        raise typer.BadParameter("each size must be 256 or more", param_hint="--sizes")
+    names = SUITE_NAMES if suite == "all" else [s.strip() for s in suite.split(",") if s.strip()]
+    try:
+        suites = None if skip_quality else load_suites(names, limit)
+    except ValueError as e:
+        raise typer.BadParameter(str(e), param_hint="--suite")
+    if suites and "coding" in suites:
+        console.print("[yellow]Note: the coding suite runs model-generated code on this machine "
+                      "(time and memory limited, not network-isolated).[/yellow]")
+
+    backend = OllamaBackend(url)
+    try:
+        targets = model or [m.name for m in backend.list_models()]
+    except BackendError as e:
+        console.print(f"[red]{e}[/red]")
+        raise typer.Exit(1)
+    if not targets:
+        console.print("No models found. Try: ollama pull qwen2.5:7b")
+        raise typer.Exit(1)
+
+    results: list[dict] = []
+    for name in targets:
+        try:
+            with console.status(f"{name}: starting") as status:
+                entry = benchmark_model(backend, name, runs=runs, ctx_sizes=ctx_sizes, suites=suites,
+                                        on_progress=lambda msg, n=name: status.update(f"{n}: {msg}"))
+        except BackendError as e:
+            console.print(f"[red]{name}: {e}[/red]")
+            continue
+        results.append(entry)
+        console.print(f"[green]finished[/green] {name}")
+    if not results:
+        raise typer.Exit(1)
+
+    doc = build_report(detect_hardware(), "ollama", backend.version(), results)
+    console.print(f"[green]Saved results to {save_report(doc, output)}[/green]")
+    _show_ranking({e["model"]: e for e in results}, doc["hardware"], prof, target_tps, None)
+
+
+@app.command()
+def report(
+    files: list[Path] = typer.Argument(..., help="Result files from run / speed / context / quality."),
+    profile: str = typer.Option("balanced", "--profile", "-p", help=f"Ranking profile: {', '.join(PROFILES)}."),
+    target_tps: float = typer.Option(30.0, help="Tokens/sec that counts as full speed score."),
+    max_vram: float = typer.Option(None, help="Memory budget in GB for the memory score (default: your GPU's VRAM)."),
+    fmt: str = typer.Option("terminal", "--format", "-f", help="terminal, markdown or html."),
+    output: Path = typer.Option(None, "--output", "-o", help="Write markdown/html to this file."),
+) -> None:
+    """Rank models from saved results. Files for the same model are merged."""
+    prof = _profile(profile)
+    if fmt not in ("terminal", "markdown", "html"):
+        raise typer.BadParameter("choose terminal, markdown or html", param_hint="--format")
+    hardware, entries = _load(files)
+    if fmt == "terminal":
+        _show_ranking(entries, hardware, prof, target_tps, max_vram)
+        return
+    ranked = rank(entries, prof, target_tps=target_tps, budget_gb=default_budget(hardware, max_vram))
+    text = (to_markdown if fmt == "markdown" else to_html)(ranked, prof, hardware, entries)
+    if output:
+        output.write_text(text)
+        console.print(f"[green]Wrote {output}[/green]")
+    else:
+        typer.echo(text)
+
+
+@app.command()
+def recommend(
+    files: list[Path] = typer.Argument(..., help="Result files from run / speed / context / quality."),
+    profile: str = typer.Option("balanced", "--profile", "-p", help=f"What matters: {', '.join(PROFILES)}."),
+    max_vram: float = typer.Option(None, help="Model must fit entirely in this much VRAM (GB)."),
+    max_ram: float = typer.Option(None, help="Peak RAM limit in GB."),
+    min_tps: float = typer.Option(None, help="Minimum tokens per second."),
+    min_quality: float = typer.Option(None, help="Minimum quality, in percent (for example 80)."),
+    target_tps: float = typer.Option(30.0, help="Tokens/sec that counts as full speed score."),
+) -> None:
+    """Pick the best model for your needs from measured results, and explain why."""
+    prof = _profile(profile)
+    hardware, entries = _load(files)
+    ranked = rank(entries, prof, target_tps=target_tps, budget_gb=default_budget(hardware, max_vram))
+    cons = Constraints(max_vram, max_ram, min_tps, None if min_quality is None else min_quality / 100)
+    eligible, rejected = select_models(ranked, cons)
+    if not eligible:
+        console.print("[red]No model meets your constraints.[/red]")
+        for r, why in rejected:
+            console.print(f"  {r.model}: {'; '.join(why)}")
+        raise typer.Exit(1)
+    best = eligible[0]
+    console.print(f"[bold green]Recommended ({prof.name}):[/bold green] {explain(best)}")
+    if best.notes:
+        console.print(f"[dim]Note: {'; '.join(best.notes)}[/dim]")
+    for r in eligible[1:3]:
+        console.print(f"Next: {explain(r)}")
+    if rejected:
+        console.print("[dim]Ruled out:[/dim]")
+        for r, why in rejected:
+            console.print(f"[dim]  {r.model}: {'; '.join(why)}[/dim]")
