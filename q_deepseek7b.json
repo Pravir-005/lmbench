@@ -1,6 +1,6 @@
 {
   "lmbench_version": "0.1.0",
-  "timestamp": "2026-11-28T07:27:50+00:00",
+  "timestamp": "2026-11-28T13:29:13+00:00",
   "hardware": {
     "os": "Linux 7.3.5-arch1-1",
     "cpu": "AMD Ryzen 7 7435HS",
@@ -22,8 +22,8 @@
     {
       "model": "deepseek-r1:7b",
       "quality": {
-        "overall": 0.732,
-        "seconds": 1033.2,
+        "overall": 0.762,
+        "seconds": 954.9,
         "suites": {
           "coding": {
             "suite": "coding",
@@ -33,7 +33,7 @@
           },
           "json": {
             "suite": "json",
-            "score": 0.8,
+            "score": 0.9,
             "passed": 4,
             "total": 5
           },
@@ -51,8 +51,8 @@
           },
           "summarize": {
             "suite": "summarize",
-            "score": 0.86,
-            "passed": 2,
+            "score": 0.9099999999999999,
+            "passed": 3,
             "total": 5
           }
         },
@@ -60,37 +60,37 @@
           {
             "task_id": "coding-1",
             "suite": "coding",
-            "score": 0.0,
-            "detail": "empty answer (nothing left after removing thinking) [hit token limit]",
-            "output": "",
-            "seconds": 87.68,
-            "truncated": true
+            "score": 1.0,
+            "detail": "5/5 tests passed",
+            "output": "To determine if a given string is a palindrome while ignoring case sensitivity, we can convert the entire string to lowercase and then check if it reads the same forwards and backwards.\n\n```python\ndef is_palindrome(s):\n    return s.lower() == s.lower()[::-1]\n```",
+            "seconds": 42.14,
+            "truncated": false
           },
           {
             "task_id": "coding-2",
             "suite": "coding",
             "score": 0.0,
-            "detail": "could not load function: SyntaxError('invalid syntax', ('solution.py', 1, 4, 'To solve this problem, we n [hit token limit]",
-            "output": "To solve this problem, we need to create a Python function called `fizzbuzz` that generates a list of strings based on specific divisibility rules for numbers from 1 to n. The rules are as follows:\n- \"Fizz\" for multiples of 3,\n- \"Buzz\" for multiples of 5,\n- \"FizzBuzz\" for multiples of both 3 and 5,\n- Otherwise, the number itself as a string.\n\n### Approach\nThe approach involves iterating through ea",
-            "seconds": 84.9,
+            "detail": "empty answer (nothing left after removing thinking) [hit token limit]",
+            "output": "",
+            "seconds": 83.05,
             "truncated": true
           },
           {
             "task_id": "coding-3",
             "suite": "coding",
-            "score": 1.0,
-            "detail": "5/5 tests passed",
-            "output": "To solve this problem, we need to write a Python function called `second_largest` that returns the second largest distinct value from a list of numbers. If there are fewer than two distinct values in the list, the function should return `None`.\n\n### Approach\n1. **Extract Distinct Values**: Convert the input list into a set to remove any duplicate values. This ensures we only consider unique values",
-            "seconds": 83.94,
-            "truncated": false
+            "score": 0.0,
+            "detail": "could not load function: SyntaxError('invalid syntax', ('solution.py', 1, 4, 'To solve this problem, we n [hit token limit]",
+            "output": "To solve this problem, we need to write a Python function called `second_largest` that returns the second largest distinct value from a list of numbers. If there are fewer than two distinct values in the list, the function should return `None`.\n\n### Approach\n1. **Extract Unique Values**: Convert the input list into a set to remove any duplicate values. This helps us focus only on distinct elements",
+            "seconds": 85.6,
+            "truncated": true
           },
           {
             "task_id": "coding-4",
             "suite": "coding",
             "score": 1.0,
             "detail": "5/5 tests passed",
-            "output": "To solve this problem, we need to write a Python function called `count_vowels` that takes a string as input and returns the number of vowels (both uppercase and lowercase) present in the string. Vowels are defined as 'a', 'e', 'i', 'o', 'u' and their uppercase counterparts.\n\n### Approach\nThe approach to solve this problem involves the following steps:\n\n1. **Define a Set of Vowels**: We use a set ",
-            "seconds": 79.38,
+            "output": "To solve this problem, we need to create a function that counts the number of vowels in a given string. Vowels include both uppercase and lowercase 'a', 'e', 'i', 'o', and 'u'. \n\n### Approach\nThe approach involves iterating through each character of the input string while converting it to lowercase to handle case insensitivity. We use a set containing all vowels for efficient membership checking. ",
+            "seconds": 69.44,
             "truncated": false
           },
           {
@@ -98,9 +98,9 @@
             "suite": "coding",
             "score": 1.0,
             "detail": "4/4 tests passed",
-            "output": "To solve this problem, we need to write a function that takes a list of lists (a nested structure) and returns a single flattened list containing all the elements from the innermost lists. The goal is to achieve this without any additional libraries beyond standard Python functionality.\n\n### Approach\nThe approach involves iterating through each sublist within the given list of lists and then furth",
-            "seconds": 84.91,
-            "truncated": true
+            "output": "To solve this problem, we need to write a Python function called `flatten` that takes a list of lists and returns a single list with all the items from the nested lists. The goal is to flatten the structure so that it contains only one level of nesting.\n\n### Approach\nThe approach involves iterating through each sublist within the input list and then extracting each element from these sublists to f",
+            "seconds": 88.63,
+            "truncated": false
           },
           {
             "task_id": "json-1",
@@ -108,16 +108,16 @@
             "score": 1.0,
             "detail": "ok",
             "output": "```json\n{\n  \"name\": \"Maria Lopez\",\n  \"age\": 34,\n  \"city\": \"Lisbon\"\n}\n```",
-            "seconds": 31.5,
+            "seconds": 32.45,
             "truncated": false
           },
           {
             "task_id": "json-2",
             "suite": "json",
-            "score": 0.0,
-            "detail": "top level should be array",
-            "output": "{\"primes\": [2, 3, 5, 7, 11]}",
-            "seconds": 54.8,
+            "score": 0.5,
+            "detail": "array should be [2, 3, 5, 7, 11]",
+            "output": "```json\n[\"2\", \"3\", \"5\", \"7\", \"11\"]\n```",
+            "seconds": 38.46,
             "truncated": false
           },
           {
@@ -126,7 +126,7 @@
             "score": 1.0,
             "detail": "ok",
             "output": "{\"item\": \"notebooks\", \"quantity\": 4, \"price\": 2.5}",
-            "seconds": 33.35,
+            "seconds": 34.34,
             "truncated": false
           },
           {
@@ -135,7 +135,7 @@
             "score": 1.0,
             "detail": "ok",
             "output": "```json\n{\n  \"is_even\": false,\n  \"is_prime\": true\n}\n```",
-            "seconds": 25.37,
+            "seconds": 28.18,
             "truncated": false
           },
           {
@@ -144,7 +144,7 @@
             "score": 1.0,
             "detail": "ok",
             "output": "{\"sorted\": [2, 4, 7, 9]}",
-            "seconds": 37.98,
+            "seconds": 29.04,
             "truncated": false
           },
           {
@@ -152,8 +152,8 @@
             "suite": "reasoning",
             "score": 1.0,
             "detail": "got '** \\\\boxed{160}', want 160",
-            "output": "To determine how far the train travels in 4 hours at the same speed:\n\n**Step 1:** Calculate the train's speed.\n\n\\[\n\\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}} = \\frac{60 \\, \\text{km}}{1.5 \\, \\text{hours}} = 40 \\, \\text{km/h}\n\\]\n\n**Step 2:** Determine the distance traveled in 4 hours.\n\n\\[\n\\text{Distance} = \\text{Speed} \\times \\text{Time} = 40 \\, \\text{km/h} \\times 4 \\, \\text{hours} = 160 \\, ",
-            "seconds": 22.39,
+            "output": "To determine how far the train travels in 4 hours at the same speed:\n\n**Step 1:** Calculate the train's speed.\n\n\\[\n\\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}} = \\frac{60 \\, \\text{km}}{1.5 \\, \\text{hours}} = 40 \\, \\text{km/h}\n\\]\n\n**Step 2:** Calculate the distance traveled in 4 hours.\n\n\\[\n\\text{Distance} = \\text{Speed} \\times \\text{Time} = 40 \\, \\text{km/h} \\times 4 \\, \\text{hours} = 160 \\, ",
+            "seconds": 25.04,
             "truncated": false
           },
           {
@@ -162,7 +162,7 @@
             "score": 1.0,
             "detail": "got '** \\\\(\\\\boxed{4}\\\\)', want 4",
             "output": "To determine how many red balls must be added so that exactly 75% of the balls in the box are red, follow these steps:\n\n1. **Initial Setup:**\n   - Number of red balls initially: \\(5\\)\n   - Number of blue balls initially: \\(3\\)\n   - Total initial number of balls: \\(5 + 3 = 8\\)\n\n2. **Let\u2019s Define:**\n   - Let \\(x\\) be the number of additional red balls to be added.\n\n3. **After Adding Red Balls:**\n   ",
-            "seconds": 42.51,
+            "seconds": 47.1,
             "truncated": false
           },
           {
@@ -171,7 +171,7 @@
             "score": 1.0,
             "detail": "got 'Lee', want 'lee'",
             "output": "Answer: Lee",
-            "seconds": 32.63,
+            "seconds": 24.87,
             "truncated": false
           },
           {
@@ -180,25 +180,25 @@
             "score": 0.0,
             "detail": "got '**', want 42",
             "output": "Let's analyze the given sequence: **2, 6, 12, 20, 30**\n\n**Step 1:** Identify the pattern between consecutive terms.\n\n- \\( 6 - 2 = 4 \\)\n- \\( 12 - 6 = 6 \\)\n- \\( 20 - 12 = 8 \\)\n- \\( 30 - 20 = 10 \\)\n\n**Step 2:** Observe that the differences between consecutive terms are increasing by **2** each time.\n\n**Step 3:** Predict the next difference:\n- The last difference was **10**, so the next difference sho",
-            "seconds": 30.33,
+            "seconds": 33.26,
             "truncated": false
           },
           {
             "task_id": "reasoning-5",
             "suite": "reasoning",
             "score": 0.0,
-            "detail": "empty answer (nothing left after removing thinking) [hit token limit]",
-            "output": "",
-            "seconds": 84.86,
-            "truncated": true
+            "detail": "got '<D>', want 'd'",
+            "output": "The largest number is D) 0.71.\n\nAnswer: <D>",
+            "seconds": 55.58,
+            "truncated": false
           },
           {
             "task_id": "instruct-1",
             "suite": "instruct",
             "score": 1.0,
             "detail": "ok",
-            "output": "- Sleep is essential for maintaining bodily functions and overall health.  \n- Improving sleep can reduce stress levels and enhance mental well-being.  \n- Adequate sleep supports brain development and cognitive function, particularly in children.",
-            "seconds": 19.04,
+            "output": "- Sleep is essential for maintaining basic bodily functions.  \n- Poor sleep can lead to increased stress levels and anxiety.  \n- Adequate sleep supports brain development, particularly in children.",
+            "seconds": 19.87,
             "truncated": false
           },
           {
@@ -207,7 +207,7 @@
             "score": 1.0,
             "detail": "ok",
             "output": "Cats enjoy exploring independently.",
-            "seconds": 7.16,
+            "seconds": 7.08,
             "truncated": false
           },
           {
@@ -215,8 +215,8 @@
             "suite": "instruct",
             "score": 0.0,
             "detail": "failed rules: lowercase, max_words(20)",
-            "output": "The sky appears blue primarily due to a phenomenon called Rayleigh scattering. When sunlight enters Earth's atmosphere, it interacts with molecules and small particles in the air. Sunlight is composed of various colors, each with different wavelengths. Blue light has a shorter wavelength compared to other colors like red or violet. Rayleigh scattering causes shorter wavelengths (like blue) to scat",
-            "seconds": 38.86,
+            "output": "The sky appears blue primarily because of Rayleigh scattering. Sunlight contains all colors of the spectrum, with blue having the shortest wavelength. When sunlight enters Earth's atmosphere, it interacts with molecules like nitrogen and oxygen. Blue light scatters more effectively due to its shorter wavelength, being dispersed throughout the sky. This scattering makes the sky appear blue. During ",
+            "seconds": 44.72,
             "truncated": false
           },
           {
@@ -224,8 +224,8 @@
             "suite": "instruct",
             "score": 1.0,
             "detail": "ok",
-            "output": "\"Blossom into Bloom: Savor Your Garden with These expert tips.\"",
-            "seconds": 27.72,
+            "output": "\"Dig Deep and Bloom Together: A Season of Savoring and Thriving in Your Garden\"",
+            "seconds": 24.14,
             "truncated": false
           },
           {
@@ -233,8 +233,8 @@
             "suite": "instruct",
             "score": 1.0,
             "detail": "ok",
-            "output": "Apples,Bananas,Oranges,Pears",
-            "seconds": 11.17,
+            "output": "apples,bananas,oranges,pears",
+            "seconds": 25.69,
             "truncated": false
           },
           {
@@ -243,16 +243,16 @@
             "score": 0.75,
             "detail": "failed rules: contains(march)",
             "output": "City council approves a $12 million bike lane network covering 40 km to reduce traffic, though shop owners fear parking losses.",
-            "seconds": 25.89,
+            "seconds": 28.35,
             "truncated": false
           },
           {
             "task_id": "summarize-2",
             "suite": "summarize",
-            "score": 0.75,
-            "detail": "failed rules: max_words(30)",
-            "output": "Marie Curie earned Nobel Prizes in Physics (1903) and Chemistry (1911) for discovering polonium and radium, marking her as the sole individual to achieve two Nobel awards across different scientific fields.",
-            "seconds": 15.11,
+            "score": 1.0,
+            "detail": "ok",
+            "output": "Marie Curie earned Nobel Prizes in Physics (1903) and Chemistry (1911), discovering polonium and radium, becoming the sole individual to win Nobel Prizes in two distinct scientific fields.",
+            "seconds": 16.77,
             "truncated": false
           },
           {
@@ -260,8 +260,8 @@
             "suite": "summarize",
             "score": 1.0,
             "detail": "ok",
-            "output": "\"I bought this blender last month; it's powerful and crushes ice well but is noisy with an awkward lid, so I gave it four stars out of five.\"",
-            "seconds": 31.87,
+            "output": "\"I bought this blender last month; it's powerful and crushes ice well, but it's noisy and has a hard lid to remove, earning it four out of five stars.\"",
+            "seconds": 27.42,
             "truncated": false
           },
           {
@@ -270,7 +270,7 @@
             "score": 0.8,
             "detail": "failed rules: contains(bob)",
             "output": "Action Items:\n- Alice sends budget draft by Friday (June 8).\n- Launch date changed to June 12.\n\nNo action item for booking venue as no timeline provided.",
-            "seconds": 21.99,
+            "seconds": 23.98,
             "truncated": false
           },
           {
@@ -278,8 +278,8 @@
             "suite": "summarize",
             "score": 1.0,
             "detail": "ok",
-            "output": "Apollo 11 launched on July 16, 1969, with Neil Armstrong and Buzz Aldrin landing on the Moon on July 20 while Michael Collins remained in orbit until their return on July 24.",
-            "seconds": 17.92,
+            "output": "Apollo 11 launched on July 16, 1969, with Neil Armstrong and Buzz Aldrin landing on the Moon on July 20 while Michael Collins remained in orbit. The crew returned safely on July 24.",
+            "seconds": 19.73,
             "truncated": false
           }
         ]

@@ -41,7 +41,7 @@ def _first_number(text: str) -> float | None:
 def _clean(text: str) -> str:
     text = text.strip().lower()
     text = re.sub(r"[*_`\"']", "", text)
-    return text.strip(" .,;:!()[]")
+    return text.strip(" .,;:!()[]<>") 
 
 
 def grade_exact(spec: dict, output: str) -> Grade:
@@ -230,7 +230,20 @@ def _extract_code(text: str, function: str) -> str:
     for b in blocks:
         if f"def {function}" in b:
             return b
-    return blocks[0] if blocks else text
+    if blocks:
+        return blocks[0]
+    lines = text.splitlines()          # no code fence: start at the def line, stop where prose resumes
+    start = next((i for i, ln in enumerate(lines) if ln.lstrip().startswith(f"def {function}")), None)
+    if start is None:
+        return text
+    while start > 0 and (not lines[start - 1].strip() or lines[start - 1].startswith(("import ", "from ", "#"))):
+        start -= 1                     # keep the imports written just above the function
+    keep: list[str] = []
+    for ln in lines[start:]:
+        if keep and ln.strip() and not ln[0].isspace() and not ln.startswith(("def ", "@", "#", "class ", "import ", "from ")):
+            break
+        keep.append(ln)
+    return "\n".join(keep)
 
 
 def _limit_resources() -> None:  # runs in the child process (POSIX only)

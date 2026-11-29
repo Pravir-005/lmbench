@@ -127,7 +127,7 @@ def test_code_infinite_loop_times_out():
 
 
 def test_code_runs_in_a_separate_process_so_exit_cannot_kill_us():
-    assert grade_code(CODE, "import sys\nsys.exit(0)\ndef add(a, b):\n    return a + b").score == 0.0
+    assert grade_code(CODE, "```python\nimport sys\nsys.exit(0)\ndef add(a, b):\n    return a + b\n```").score == 0.0
 
 
 def test_strip_think_and_dispatch():
@@ -147,3 +147,20 @@ def test_money_written_as_12m_is_accepted():
     spec = {"rules": [{"type": "contains_any", "values": ["12 million", "12m", "12,000,000"]}]}
     for text in ("cost $12M", "costs 12 million dollars", "$12m project"):
         assert grade_rules(spec, text).score == 1.0
+
+
+def test_exact_accepts_answer_copied_in_angle_brackets():
+    assert grade_exact({"kind": "choice", "answers": ["d"]}, "Answer: <D>").score == 1.0
+    assert grade_exact({"kind": "text", "answers": ["lee"]}, "Answer: <Lee>").score == 1.0
+    assert grade_exact({"kind": "number", "answers": [160]}, "Answer: <160>").score == 1.0
+
+
+def test_code_without_a_fence_is_still_found():
+    text = "To solve this, write:\n\ndef add(a, b):\n    return a + b\n\nThis works because addition is easy."
+    assert grade_code(CODE, text).score == 1.0
+    assert grade_code(CODE, "I would write a function called add that adds two numbers.").score == 0.0
+
+
+def test_unfenced_code_keeps_its_imports():
+    text = "Here is the code:\n\nimport math\n\ndef add(a, b):\n    return math.floor(a) + math.floor(b)\n\nDone."
+    assert grade_code(CODE, text).score == 1.0 
