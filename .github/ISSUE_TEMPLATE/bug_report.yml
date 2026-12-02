@@ -1,0 +1,31 @@
+name: Bug report
+description: Something did not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The command you ran, what you expected, and what you got. Paste the full output if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware
+      description: Output of `lmbench hardware --json`
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "Output of `lmbench --version`, `ollama --version` and `python --version`"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model(s) involved
+      placeholder: qwen2.5:7b
