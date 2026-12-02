@@ -247,9 +247,14 @@ def _extract_code(text: str, function: str) -> str:
 
 
 def _limit_resources() -> None:  # runs in the child process (POSIX only)
+    """Best effort: some platforms (notably macOS) refuse some limits. A refused limit must not
+    stop the code from running; the 10-second timeout in grade_code still applies."""
     import resource
-    resource.setrlimit(resource.RLIMIT_CPU, (10, 10))
-    resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))   # 1 GiB of memory
+    for name, limit in (("RLIMIT_CPU", 10), ("RLIMIT_AS", 1 << 30)):   # 10 CPU-seconds, 1 GiB of memory
+        try:
+            resource.setrlimit(getattr(resource, name), (limit, limit))
+        except (ValueError, OSError, AttributeError):
+            pass
 
 
 def grade_code(spec: dict, output: str, timeout: float = 10.0) -> Grade:

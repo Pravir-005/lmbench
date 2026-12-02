@@ -1,28 +1,70 @@
 [project]
-name = "lmbench"
+name = "lmbench-llm"
 version = "0.1.0"
-description = "Add your description here"
+description = "Benchmark the LLMs installed in Ollama on your own machine: speed, memory, context scaling and task quality, then pick the best one."
 readme = "README.md"
-authors = [
-    { name = "Pravir-005", email = "ppravir092@gmail.com" }
-]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Pravir Nihar Maity" }]
 requires-python = ">=3.11"
-dependencies = [
-    "httpx>=0.28.1",
-    "nvidia-ml-py>=13.615.71",
-    "psutil>=7.2.2",
-    "pytest>=9.2.0",
-    "rich>=15.0.0",
-    "typer>=0.29.2",
+keywords = ["llm", "benchmark", "ollama", "local-llm", "inference", "cli", "gpu", "vram"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: System :: Benchmark",
 ]
+dependencies = [
+    "httpx>=0.27",
+    "nvidia-ml-py>=12.0",
+    "psutil>=5.9",
+    "rich>=13.7",
+    "typer>=0.15",
+]
+
+[project.urls]
+Homepage = "https://github.com/Pravir-005/lmbench"
+Repository = "https://github.com/Pravir-005/lmbench"
+Issues = "https://github.com/Pravir-005/lmbench/issues"
+Changelog = "https://github.com/Pravir-005/lmbench/blob/main/CHANGELOG.md"
 
 [project.scripts]
 lmbench = "lmbench.cli:app"
 
 [build-system]
-requires = ["uv_build>=0.13.9,<0.14.0"]
+requires = ["uv_build>=0.11.32,<0.12.0"]
 build-backend = "uv_build"
 
+[tool.uv.build-backend]
+# The PyPI name is "lmbench-llm" (plain "lmbench" is taken); the import name and command stay "lmbench".
+module-name = "lmbench"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.6",
+]
+
 [tool.pytest.ini_options]
-testpaths = ["tests"] 
+testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+    "E501",  # long lines: some test data and prompts are intentionally one line
+    "B008",  # typer's idiom is typer.Option(...) as a default value
+    "B904",  # CLI code re-raises as typer.BadParameter / typer.Exit inside except blocks
+    "B905",  # zip(strict=...) is not needed here
+]

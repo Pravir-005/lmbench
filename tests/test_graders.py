@@ -164,3 +164,15 @@ def test_code_without_a_fence_is_still_found():
 def test_unfenced_code_keeps_its_imports():
     text = "Here is the code:\n\nimport math\n\ndef add(a, b):\n    return math.floor(a) + math.floor(b)\n\nDone."
     assert grade_code(CODE, text).score == 1.0 
+
+
+def test_refused_resource_limits_do_not_break_grading(monkeypatch):
+    import resource
+
+    from lmbench.quality import graders
+
+    def refuse(*args):
+        raise ValueError("current limit exceeds maximum limit")   # what macOS can do
+
+    monkeypatch.setattr(resource, "setrlimit", refuse)
+    graders._limit_resources()          # must not raise
