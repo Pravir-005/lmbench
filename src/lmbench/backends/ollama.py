@@ -5,7 +5,7 @@ import time
 
 import httpx
 
-from .base import NS, GenerationResult, ModelInfo, BackendError
+from .base import NS, BackendError, GenerationResult, ModelInfo
 
 DEFAULT_URL = "http://localhost:11434"
 
@@ -50,8 +50,8 @@ class OllamaBackend:
             options["num_ctx"] = num_ctx
         payload = {"model": model, "prompt": prompt, "stream": True, "options": options}
         if think is not None:
-            payload["think"]=think 
-            
+            payload["think"]=think
+
         text_parts: list[str] = []
         final: dict = {}
         ttft: float | None = None

@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 from ..backends.base import Backend, BackendError, GenerationResult
 from .graders import grade_task, strip_think

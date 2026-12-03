@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from . import __version__
@@ -13,7 +13,7 @@ def build_report(hardware: HardwareInfo, backend_name: str, backend_version: str
                  results: list[dict]) -> dict:
     return {
         "lmbench_version": __version__,
-        "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "timestamp": datetime.now(UTC).isoformat(timespec="seconds"),
         "hardware": hardware.to_dict(),
         "backend": {"name": backend_name, "version": backend_version},
         "results": results,

@@ -1,8 +1,8 @@
 """One-command benchmark of a single model: speed + memory + offload, then context sweep and quality."""
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import asdict
-from typing import Callable
 
 from .backends.base import Backend
 from .bench.context import run_context_test

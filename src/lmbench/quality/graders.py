@@ -41,7 +41,7 @@ def _first_number(text: str) -> float | None:
 def _clean(text: str) -> str:
     text = text.strip().lower()
     text = re.sub(r"[*_`\"']", "", text)
-    return text.strip(" .,;:!()[]<>") 
+    return text.strip(" .,;:!()[]<>")
 
 
 def grade_exact(spec: dict, output: str) -> Grade:
@@ -291,4 +291,4 @@ def grade_task(grader: str, spec: dict, output: str) -> Grade:
     cleaned = strip_think(output)
     if not cleaned:
         return Grade(0.0, "empty answer (nothing left after removing thinking)")
-    return GRADERS[grader](spec, cleaned) 
+    return GRADERS[grader](spec, cleaned)

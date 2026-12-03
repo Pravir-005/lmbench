@@ -16,13 +16,13 @@ from .bench.memory import MemorySampler
 from .bench.offload import offload_info
 from .bench.speed import run_speed_test
 from .hardware import detect_hardware
+from .pipeline import benchmark_model
 from .quality.runner import run_quality
 from .quality.suites import SUITE_NAMES, load_suites
-from .pipeline import benchmark_model
 from .render import context_rows, ranking_rows, to_html, to_markdown, to_rich
+from .results import build_report, load_results, save_report
 from .scoring import PROFILES, Constraints, default_budget, explain, rank
 from .scoring import recommend as select_models
-from .results import build_report, save_report, load_results
 
 app = typer.Typer(help="Benchmark your local LLMs on your own hardware.", no_args_is_help=True)
 console = Console()
@@ -182,7 +182,7 @@ def quality(
     model: list[str] = typer.Option(None, "--model", "-m", help="Model(s) to test. Default: all installed."),
     suite: str = typer.Option("all", "--suite", "-s", help=f"Comma-separated suites, or 'all': {', '.join(SUITE_NAMES)}."),
     limit: int = typer.Option(None, "--limit", help="Max tasks per suite (use 1-2 for a quick trial)."),
-    num_predict: int = typer.Option(1024, help="Max tokens the model may write per task."), 
+    num_predict: int = typer.Option(1024, help="Max tokens the model may write per task."),
     url: str = typer.Option(DEFAULT_URL, help="Ollama base URL."),
     output: Path = typer.Option(None, "--output", "-o", help="Save results as JSON."),
     verbose: bool = typer.Option(False, "--verbose", "-v", help="Show why tasks were not fully correct."),
@@ -231,7 +231,7 @@ def quality(
         cut = sum(x.truncated for x in r.tasks)
         if cut:
             console.print(f"[yellow]{r.model}: {cut} task(s) hit the {num_predict}-token limit, so the score may "
-                        f"be too low. Try --num-predict {num_predict * 2}.[/yellow]") 
+                        f"be too low. Try --num-predict {num_predict * 2}.[/yellow]")
 
     if verbose:
         for r in done:

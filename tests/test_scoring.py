@@ -1,7 +1,16 @@
 import pytest
 
-from lmbench.scoring import (PROFILES, Constraints, default_budget, explain, quality_score, rank, recommend,
-                             score_entry, violations)
+from lmbench.scoring import (
+    PROFILES,
+    Constraints,
+    default_budget,
+    explain,
+    quality_score,
+    rank,
+    recommend,
+    score_entry,
+    violations,
+)
 from tests.helpers import HARDWARE, entry, suites_dict
 
 BAL = PROFILES["balanced"]

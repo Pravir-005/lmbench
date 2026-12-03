@@ -1,8 +1,8 @@
 """Context scaling: how speed and memory change as the context window grows."""
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 from ..backends.base import Backend, BackendError
 from .memory import MemorySampler

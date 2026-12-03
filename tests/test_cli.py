@@ -1,8 +1,9 @@
 import json
-from tests.helpers import HARDWARE, entry
+
 from typer.testing import CliRunner
 
 from lmbench.cli import app
+from tests.helpers import HARDWARE, entry
 
 runner = CliRunner()
 
