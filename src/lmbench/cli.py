@@ -111,6 +111,7 @@ def speed(
         for col in ("Model", "tok/s", "range", "TTFT (s)", "cold load (s)", "RAM (GB)", "VRAM (GB)", "offload"):
             t.add_column(col)
         for name in targets:
+            backend.unload(name)  # load the model once before timing, so we can measure cold load time
             with console.status(f"{name}: starting") as status, MemorySampler() as mem:
                 s = run_speed_test(backend, name, runs=runs, num_predict=num_predict, num_ctx=ctx,
                                    on_progress=lambda msg, n=name: status.update(f"{n}: {msg}"))

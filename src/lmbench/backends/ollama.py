@@ -9,6 +9,10 @@ from .base import NS, BackendError, GenerationResult, ModelInfo
 
 DEFAULT_URL = "http://localhost:11434"
 
+def _norm(name: str) -> str:
+    """'qwen2.5' and 'qwen2.5:latest' are the same model."""
+    return name if ":" in name else f"{name}:latest"
+
 
 class OllamaBackend:
     def __init__(self, base_url: str = DEFAULT_URL, *, timeout: float = 600.0,
@@ -94,9 +98,22 @@ class OllamaBackend:
             done_reason=final.get("done_reason"),
         )
 
-    def unload(self, model: str) -> None:
-        """Ask Ollama to evict the model from memory (keep_alive = 0)."""
+    def unload(self, model: str, *, wait_s: float = 15.0) -> None:
+        """Evict the model from memory (keep_alive = 0) and wait until Ollama reports it gone.
+
+        Ollama unloads asynchronously. Without waiting, the next measurement would take its
+        VRAM baseline while the old model still occupies the GPU, and report about 0 GB.
+        """
         self._post("/api/generate", {"model": model, "keep_alive": 0})
+        target = _norm(model)
+        deadline = time.monotonic() + wait_s
+        while time.monotonic() < deadline:
+            still_loaded = any(target in {_norm(m[k]) for k in ("name", "model") if m.get(k)}
+                               for m in self.running())
+            if not still_loaded:
+                time.sleep(0.3)          # give the driver a moment to release the memory
+                return
+            time.sleep(0.2)
 
     # ---- helpers ---------------------------------------------------------
     def _get(self, path: str) -> dict:

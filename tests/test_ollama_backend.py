@@ -87,12 +87,31 @@ def test_unreachable_server_gives_friendly_error():
     with pytest.raises(BackendError, match="ollama serve"):
         make_backend(handler).generate("m", "hi")
 
-
 def test_unload_sends_keep_alive_zero():
     seen = {}
 
     def handler(req):
-        seen.update(json.loads(req.content))
+        if req.url.path == "/api/generate":
+            seen.update(json.loads(req.content))
         return httpx.Response(200, json={"done": True})
     make_backend(handler).unload("m")
     assert seen == {"model": "m", "keep_alive": 0}
+
+def test_unload_waits_until_the_model_is_gone():
+    polls = {"n": 0}
+
+    def handler(req):
+        if req.url.path == "/api/generate":
+            return httpx.Response(200, json={"done": True})
+        polls["n"] += 1
+        loaded = [{"name": "m:latest", "model": "m:latest"}] if polls["n"] < 3 else []
+        return httpx.Response(200, json={"models": loaded})
+    make_backend(handler).unload("m")
+    assert polls["n"] == 3                      # polled /api/ps until it came back empty
+
+def test_unload_gives_up_after_the_timeout():
+    def handler(req):
+        if req.url.path == "/api/generate":
+            return httpx.Response(200, json={"done": True})
+        return httpx.Response(200, json={"models": [{"name": "m:latest", "model": "m:latest"}]})
+    make_backend(handler).unload("m", wait_s=0.5)      # must return, not hang

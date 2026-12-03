@@ -20,7 +20,7 @@ def benchmark_model(backend: Backend, model: str, *, runs: int = 3, num_predict:
     """Returns one result entry in the same shape the separate speed / context / quality commands save."""
     say = on_progress or (lambda _msg: None)
     entry: dict = {"model": model}
-
+    backend.unload(model)  # make sure the model is not already loaded, so we can measure cold load time
     with MemorySampler() as mem:
         s = run_speed_test(backend, model, runs=runs, num_predict=num_predict,
                            on_progress=lambda m: say(f"speed: {m}"))
