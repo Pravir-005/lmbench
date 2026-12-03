@@ -167,7 +167,7 @@ def test_unfenced_code_keeps_its_imports():
 
 
 def test_refused_resource_limits_do_not_break_grading(monkeypatch):
-    import resource
+    resource=pytest.importorskip("resource")    # POSIX only; this module does not exist on Windows, so skip this test there 
 
     from lmbench.quality import graders
 
