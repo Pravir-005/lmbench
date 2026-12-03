@@ -20,16 +20,16 @@ Type "lmbench models"
 Enter
 Sleep 3s
 
-Type "lmbench speed -m qwen3:4b --runs 1 --num-predict 64"
+Type "lmbench speed -m qwen3:4b --runs 2"
 Enter
 Sleep 25s
 
 Type "clear"
 Enter
-Type "lmbench report results.json"
+Type "lmbench report three_models.json"
 Enter
 Sleep 6s
 
-Type "lmbench recommend results.json -p coding --max-vram 4"
+Type "lmbench recommend three_models.json -p coding --max-vram 4"
 Enter
 Sleep 6s

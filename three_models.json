@@ -1,0 +1,956 @@
+{
+  "lmbench_version": "0.1.0",
+  "timestamp": "2026-12-03T12:38:47+00:00",
+  "hardware": {
+    "os": "Linux 7.3.5-arch1-1",
+    "cpu": "AMD Ryzen 7 7435HS",
+    "cpu_cores_physical": 8,
+    "cpu_threads": 16,
+    "ram_total_gb": 23.15,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 3050 A Laptop GPU",
+        "vram_total_gb": 4.0
+      }
+    ]
+  },
+  "backend": {
+    "name": "ollama",
+    "version": "0.32.3"
+  },
+  "results": [
+    {
+      "model": "smollm2:135m",
+      "speed": {
+        "model": "smollm2:135m",
+        "runs": 3,
+        "gen_tps_median": 228.94960425703172,
+        "gen_tps_min": 228.927083147032,
+        "gen_tps_max": 229.0540782362836,
+        "prompt_tps_median": 11394.809031441231,
+        "ttft_s_median": 0.07434652599840774,
+        "load_s_cold": 1.607361973,
+        "output_tokens": 128
+      },
+      "memory": {
+        "peak_ram_gb": 0.39,
+        "peak_vram_gb": 0.45,
+        "samples": 20
+      },
+      "offload": {
+        "total_gb": 0.35,
+        "vram_gb": 0.35,
+        "offload_pct": 0.0
+      },
+      "context": [
+        {
+          "ctx": 1024,
+          "prompt_tokens": 564,
+          "gen_tps": 273.36803925829247,
+          "prompt_tps": 23348.15165096653,
+          "ttft_s": 0.10201434000009613,
+          "peak_ram_gb": 0.4,
+          "peak_vram_gb": 0.38,
+          "offload_pct": 0.0,
+          "error": null
+        },
+        {
+          "ctx": 4096,
+          "prompt_tokens": 2119,
+          "gen_tps": 243.15544253154866,
+          "prompt_tps": 22272.870744975044,
+          "ttft_s": 0.20864147400061483,
+          "peak_ram_gb": 0.22,
+          "peak_vram_gb": 0.45,
+          "offload_pct": 0.0,
+          "error": null
+        }
+      ],
+      "quality": {
+        "overall": 0.4862857142857143,
+        "seconds": 9.4,
+        "suites": {
+          "coding": {
+            "suite": "coding",
+            "score": 0.76,
+            "passed": 3,
+            "total": 5
+          },
+          "json": {
+            "suite": "json",
+            "score": 0.40476190476190477,
+            "passed": 0,
+            "total": 5
+          },
+          "reasoning": {
+            "suite": "reasoning",
+            "score": 0.0,
+            "passed": 0,
+            "total": 5
+          },
+          "instruct": {
+            "suite": "instruct",
+            "score": 0.6,
+            "passed": 3,
+            "total": 5
+          },
+          "summarize": {
+            "suite": "summarize",
+            "score": 0.6666666666666667,
+            "passed": 2,
+            "total": 5
+          }
+        },
+        "tasks": [
+          {
+            "task_id": "coding-1",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "5/5 tests passed",
+            "output": "```python\ndef is_palindrome(s):\n    \"\"\"Return True if the string s reads the same forwards and backwards, ignoring upper/lower case.\"\"\"\n    s = ''.join(c for c in s if c.isalnum()).lower()  # Remove non-alphanumeric characters and convert to lowercase\n    return s == s[::-1]\n```",
+            "seconds": 1.55,
+            "truncated": false
+          },
+          {
+            "task_id": "coding-2",
+            "suite": "coding",
+            "score": 0.0,
+            "detail": "0/3 tests passed",
+            "output": "```python\ndef fizzbuzz(n):\n    return [f\"{num} {str(i)}\" if i % 3 == 0 and i % 5 == 0 else str(i)]\n```\n\nThis function uses the built-in `sum` function to count the occurrences of each number in the list. If a number is both a multiple of 3 and a multiple of 5, it's added as a string with \"FizzBuzz\". Otherwise, it's simply returned as a string without any additional processing.",
+            "seconds": 0.52,
+            "truncated": false
+          },
+          {
+            "task_id": "coding-3",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "5/5 tests passed",
+            "output": "```python\ndef second_largest(nums):\n    if len(nums) < 2:\n        return None\n\n    max_val = second_max = float('-inf')\n    for num in nums:\n        if num > max_val:\n            second_max = max_val\n            max_val = num\n        elif num > second_max and num != max_val:\n            second_max = num\n\n    if second_max == float('-inf'):\n        return None  # No second largest value\n    else:\n ",
+            "seconds": 0.51,
+            "truncated": false
+          },
+          {
+            "task_id": "coding-4",
+            "suite": "coding",
+            "score": 0.8,
+            "detail": "4/5 tests passed",
+            "output": "```python\ndef count_vowels(s):\n    \"\"\"Return the number of vowels in the given string.\"\"\"\n    return sum(1 for char in s if char == 'a' or char == 'e' or char == 'i' or char == 'o' or char == 'u')\n```",
+            "seconds": 0.33,
+            "truncated": false
+          },
+          {
+            "task_id": "coding-5",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "4/4 tests passed",
+            "output": "```python\ndef flatten(lists):\n    return [item for sublist in lists for item in sublist]\n```\n\nThis function uses a nested loop to iterate over each sublist and append it to the output list. The outer loop iterates over all items in the input list, while the inner loop iterates over each sublist within that iteration.",
+            "seconds": 0.37,
+            "truncated": false
+          },
+          {
+            "task_id": "json-1",
+            "suite": "json",
+            "score": 0.8571428571428571,
+            "detail": "'age' should be 34",
+            "output": "{\n  \"name\": \"Maria Lopez\",\n  \"age\": 28,\n  \"city\": \"Lisbon\"\n}",
+            "seconds": 0.18,
+            "truncated": false
+          },
+          {
+            "task_id": "json-2",
+            "suite": "json",
+            "score": 0.5,
+            "detail": "array should be [2, 3, 5, 7, 11]",
+            "output": "Here is a simple Python function that returns a list of all prime numbers up to n:\n```python\ndef get_primes(n):\n    primes = []\n    for i in range(2, n + 1):\n        is_prime = True\n        for j in range(2, int(i ** 0.5) + 1):\n            if i % j == 0:\n                is_prime = False\n                break\n        if is_prime:\n            primes.append(i)\n    return primes\n```\nYou can use this f",
+            "seconds": 0.9,
+            "truncated": false
+          },
+          {
+            "task_id": "json-3",
+            "suite": "json",
+            "score": 0.6666666666666666,
+            "detail": "'item' should be string; 'quantity' should be 4",
+            "output": "{\n  \"item\": {\n    \"quantity\": 10,\n    \"price\": 2.5\n  },\n  \"quantity\": 3,\n  \"price\": 2.5\n}",
+            "seconds": 0.22,
+            "truncated": false
+          },
+          {
+            "task_id": "json-4",
+            "suite": "json",
+            "score": 0.0,
+            "detail": "no valid JSON found",
+            "output": "Here's how you can implement this:\n```python\nimport json\n\ndef get_json(obj):\n    if isinstance(obj, int) or isinstance(obj, float):\n        return {\n            'is_even': obj % 2 == 0,\n            'is_prime': (1 <= int(obj)) and is_prime\n        }\n    else:\n        raise TypeError('Invalid JSON type')\n```",
+            "seconds": 0.39,
+            "truncated": false
+          },
+          {
+            "task_id": "json-5",
+            "suite": "json",
+            "score": 0.0,
+            "detail": "top level should be object",
+            "output": "Here's how you can implement this using Python:\n\n```python\nimport json\n\ndef sort_json(data):\n    return {key: data[key] for key in sorted(data)}\n\n# Example usage:\nsorted_list = [9, 2, 7, 4]\nresult = sort_json(sorted_list)\nprint(result)\n```\n\nThis will output: `{0: '9', 1: '2', 2: '4'}`",
+            "seconds": 0.47,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-1",
+            "suite": "reasoning",
+            "score": 0.0,
+            "detail": "got '4', want 160",
+            "output": "To find out how far the train travels in 4 hours, we need to convert the given distance into kilometers and then multiply by the speed of the train.\n\n60 km / 1.5 h = 37.2 km/h\n37.2 km * 1.5 h \u2248 59.8 m/h\n\nNow, we can find out how far the train travels in 4 hours by multiplying the speed of the train (59.8 m/h) and dividing it by the time taken (4 hours).\n\n37.2 km * 4 = 160.8 m/hr\n\nSo, the train tra",
+            "seconds": 0.64,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-2",
+            "suite": "reasoning",
+            "score": 0.0,
+            "detail": "got '75', want 4",
+            "output": "To find out how many red balls must be added to reach exactly 75% of the total number of balls in the box so that exactly 75% of them are red, we need to consider the ratio of red balls to blue balls. Since there are 3 red balls and 2 blue balls, the ratio is 1:2 or 60:40 (since 1/6 = 2/3).\n\nTo find out how many red balls must be added so that exactly 75% of them are red, we can divide the total n",
+            "seconds": 0.75,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-3",
+            "suite": "reasoning",
+            "score": 0.0,
+            "detail": "got 'Sam is the shortest.', want 'lee'",
+            "output": "Answer: Sam is the shortest.",
+            "seconds": 0.1,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-4",
+            "suite": "reasoning",
+            "score": 0.0,
+            "detail": "got '30.', want 42",
+            "output": "The next number in the sequence is 30.",
+            "seconds": 0.12,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-5",
+            "suite": "reasoning",
+            "score": 0.0,
+            "detail": "got '<letter>', want 'd'",
+            "output": "Answer: <letter>",
+            "seconds": 0.09,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-1",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "- Sleep helps in maintaining physical health by reducing the risk of chronic diseases such as heart disease and diabetes.\n- It also improves cognitive function, enhances memory, and boosts mood through the release of neurotransmitters like serotonin and dopamine.\n- Regular sleep can improve overall quality of life by enhancing productivity, creativity, and emotional well-being.",
+            "seconds": 0.32,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-2",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "A cat is a loyal companion who loves to play and explore their surroundings with ease.",
+            "seconds": 0.14,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-3",
+            "suite": "instruct",
+            "score": 0.0,
+            "detail": "failed rules: lowercase, max_words(20)",
+            "output": "The sky appears blue because of how our eyes perceive light from the sun. When sunlight enters Earth's atmosphere, it encounters tiny particles called atoms or molecules that scatter the shorter wavelengths of light, such as blue and violet, more than the longer wavelengths like red and orange. This scattering effect is known as Rayleigh scattering.\n\nAs a result, blue light is scattered in all dir",
+            "seconds": 0.55,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-4",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "\"Gardening: A Path to Self-Discovery and Resilience\"",
+            "seconds": 0.13,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-5",
+            "suite": "instruct",
+            "score": 0.0,
+            "detail": "failed rules: comma_list(4)",
+            "output": "1. Banana\n2. Orange\n3. Grapes\n4. Strawberry",
+            "seconds": 0.14,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-1",
+            "suite": "summarize",
+            "score": 0.5,
+            "detail": "failed rules: contains(40), contains_any()",
+            "output": "A major decision by the city's council, with construction set to begin in March and concerns over parking issues persisting.",
+            "seconds": 0.16,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-2",
+            "suite": "summarize",
+            "score": 0.5,
+            "detail": "failed rules: max_words(30), contains(1911)",
+            "output": "Marie Curie, a pioneering physicist who made significant contributions to our understanding of radioactivity and nuclear physics, was awarded the Nobel Prize in Physics in 1903 for her work on polonium and radium.",
+            "seconds": 0.23,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-3",
+            "suite": "summarize",
+            "score": 0.3333333333333333,
+            "detail": "failed rules: contains_any(), contains_any()",
+            "output": "This review summarizes the overall rating of the blender from a customer's perspective.",
+            "seconds": 0.13,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-4",
+            "suite": "summarize",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "Action Items:\n- Meeting notes: Alice will send the budget draft by Friday, and Bob is responsible for booking the venue.\n- Change Date: The launch date was moved from June 5 to June 12.",
+            "seconds": 0.24,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-5",
+            "suite": "summarize",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "Neil Armstrong and Buzz Aldrin successfully landed on the Moon on July 20, 1969, marking a historic milestone in space exploration.",
+            "seconds": 0.19,
+            "truncated": false
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen2.5:7b",
+      "speed": {
+        "model": "qwen2.5:7b",
+        "runs": 3,
+        "gen_tps_median": 11.365413218455052,
+        "gen_tps_min": 11.361110775800551,
+        "gen_tps_max": 11.371549201228625,
+        "prompt_tps_median": 608.7525082857981,
+        "ttft_s_median": 0.27622306600096636,
+        "load_s_cold": 2.946398465,
+        "output_tokens": 128
+      },
+      "memory": {
+        "peak_ram_gb": 0.07,
+        "peak_vram_gb": 1.67,
+        "samples": 198
+      },
+      "offload": {
+        "total_gb": 4.77,
+        "vram_gb": 1.59,
+        "offload_pct": 66.7
+      },
+      "context": [
+        {
+          "ctx": 1024,
+          "prompt_tokens": 562,
+          "gen_tps": 11.192933878027496,
+          "prompt_tps": 451.477291220541,
+          "ttft_s": 1.4561647525006265,
+          "peak_ram_gb": 0.07,
+          "peak_vram_gb": 1.65,
+          "offload_pct": 66.4,
+          "error": null
+        },
+        {
+          "ctx": 4096,
+          "prompt_tokens": 2117,
+          "gen_tps": 10.236301046273768,
+          "prompt_tps": 676.0491473129343,
+          "ttft_s": 3.3764746395008842,
+          "peak_ram_gb": 0.18,
+          "peak_vram_gb": 1.69,
+          "offload_pct": 66.7,
+          "error": null
+        }
+      ],
+      "quality": {
+        "overall": 0.9800000000000001,
+        "seconds": 142.8,
+        "suites": {
+          "coding": {
+            "suite": "coding",
+            "score": 1.0,
+            "passed": 5,
+            "total": 5
+          },
+          "json": {
+            "suite": "json",
+            "score": 0.9,
+            "passed": 4,
+            "total": 5
+          },
+          "reasoning": {
+            "suite": "reasoning",
+            "score": 1.0,
+            "passed": 5,
+            "total": 5
+          },
+          "instruct": {
+            "suite": "instruct",
+            "score": 1.0,
+            "passed": 5,
+            "total": 5
+          },
+          "summarize": {
+            "suite": "summarize",
+            "score": 1.0,
+            "passed": 5,
+            "total": 5
+          }
+        },
+        "tasks": [
+          {
+            "task_id": "coding-1",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "5/5 tests passed",
+            "output": "```python\ndef is_palindrome(s):\n    \"\"\"\n    Check if the given string s is a palindrome, ignoring case.\n    \n    Args:\n    s (str): The input string to check.\n    \n    Returns:\n    bool: True if s is a palindrome, False otherwise.\n    \"\"\"\n    # Convert the string to lower case to make the function case-insensitive\n    s = s.lower()\n    # Initialize pointers for the start and end of the string\n    ",
+            "seconds": 22.51,
+            "truncated": false
+          },
+          {
+            "task_id": "coding-2",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "3/3 tests passed",
+            "output": "```python\ndef fizzbuzz(n):\n    return ['Fizz' * (i % 3 == 0) + 'Buzz' * (i % 5 == 0) or str(i) for i in range(1, n+1)]\n```",
+            "seconds": 5.29,
+            "truncated": false
+          },
+          {
+            "task_id": "coding-3",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "5/5 tests passed",
+            "output": "```python\ndef second_largest(nums):\n    unique_nums = set(nums)  # Remove duplicates\n    if len(unique_nums) < 2:\n        return None\n    else:\n        return sorted(unique_nums, reverse=True)[1]\n```",
+            "seconds": 4.98,
+            "truncated": false
+          },
+          {
+            "task_id": "coding-4",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "5/5 tests passed",
+            "output": "```python\ndef count_vowels(s):\n    \"\"\"\n    Returns the number of vowels (a, e, i, o, u, in either case) in the input string.\n\n    :param s: The input string to check for vowels.\n    :return: The count of vowels in the input string.\n    \"\"\"\n    vowels = 'aeiouAEIOU'\n    return sum(1 for char in s if char in vowels)\n```",
+            "seconds": 8.65,
+            "truncated": false
+          },
+          {
+            "task_id": "coding-5",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "4/4 tests passed",
+            "output": "```python\ndef flatten(lists):\n    return [item for sublist in lists for item in sublist]\n```",
+            "seconds": 2.52,
+            "truncated": false
+          },
+          {
+            "task_id": "json-1",
+            "suite": "json",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "```json\n{\"name\": \"Maria Lopez\", \"age\": 34, \"city\": \"Lisbon\"}\n```",
+            "seconds": 2.82,
+            "truncated": false
+          },
+          {
+            "task_id": "json-2",
+            "suite": "json",
+            "score": 0.5,
+            "detail": "array should be [2, 3, 5, 7, 11]",
+            "output": "[\"2\", \"3\", \"5\", \"7\", \"11\"]",
+            "seconds": 2.14,
+            "truncated": false
+          },
+          {
+            "task_id": "json-3",
+            "suite": "json",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "```json\n{\n  \"item\": \"notebooks\",\n  \"quantity\": 4,\n  \"price\": 2.5\n}\n```",
+            "seconds": 3.19,
+            "truncated": false
+          },
+          {
+            "task_id": "json-4",
+            "suite": "json",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "{\"is_even\": false, \"is_prime\": true}",
+            "seconds": 1.8,
+            "truncated": false
+          },
+          {
+            "task_id": "json-5",
+            "suite": "json",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "{\"sorted\": [2, 4, 7, 9]}",
+            "seconds": 1.84,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-1",
+            "suite": "reasoning",
+            "score": 1.0,
+            "detail": "got '160', want 160",
+            "output": "First, calculate the speed of the train by dividing the distance traveled by the time taken:\n\n\\[ \\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}} = \\frac{60 \\text{ km}}{1.5 \\text{ hours}} = 40 \\text{ km/hour} \\]\n\nNext, use this speed to find out how far the train travels in 4 hours:\n\n\\[ \\text{Distance} = \\text{Speed} \\times \\text{Time} = 40 \\text{ km/hour} \\times 4 \\text{ hours} = 160 \\text{ km}",
+            "seconds": 13.42,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-2",
+            "suite": "reasoning",
+            "score": 1.0,
+            "detail": "got '4', want 4",
+            "output": "Let's denote the number of additional red balls to be added as \\(x\\). Initially, there are 5 red balls and 3 blue balls, making a total of 8 balls. After adding \\(x\\) red balls, the total number of balls becomes \\(8 + x\\), and the number of red balls becomes \\(5 + x\\).\n\nWe want exactly 75% (or \\(\\frac{3}{4}\\)) of the balls to be red. Therefore, we set up the equation:\n\n\\[\n\\frac{5 + x}{8 + x} = \\fr",
+            "seconds": 19.89,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-3",
+            "suite": "reasoning",
+            "score": 1.0,
+            "detail": "got 'Lee', want 'lee'",
+            "output": "Answer: Lee",
+            "seconds": 0.8,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-4",
+            "suite": "reasoning",
+            "score": 1.0,
+            "detail": "got '42', want 42",
+            "output": "Answer: 42\n\nThe sequence appears to be formed by adding consecutive integers starting from 4. Specifically:\n- 2 = 1 + 1^2\n- 6 = 2 + 2^2\n- 12 = 3 + 3^2\n- 20 = 4 + 4^2\n- 30 = 5 + 5^2\n\nFollowing this pattern, the next number would be:\n- 6 + 6^2 = 6 + 36 = 42",
+            "seconds": 10.78,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-5",
+            "suite": "reasoning",
+            "score": 1.0,
+            "detail": "got 'D', want 'd'",
+            "output": "To determine which number is the largest, we can compare them directly:\n\nA) 0.7\nB) 0.07\nC) 0.699\nD) 0.71\n\nStarting from the first digit after the decimal point:\n- A and D both start with 0.7 and 0.71 respectively, which are larger than B (0.07).\n- Comparing C (0.699) to A (0.7), we see that 0.7 is greater.\n\nTherefore, between A and D, D (0.71) is the largest because it has an additional digit of 1",
+            "seconds": 14.05,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-1",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "- Improved memory consolidation and learning\n- Enhanced immune system function\n- Reduced risk of obesity and diabetes",
+            "seconds": 2.74,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-2",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "Cats often prefer to nap in sunny spots.",
+            "seconds": 1.81,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-3",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "the sky appears blue because shorter wavelengths scatter more in earth's atmosphere.",
+            "seconds": 1.99,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-4",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "\"Growing Greens: A Beginner's Guide to Gardening\"",
+            "seconds": 1.99,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-5",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "Apple, Banana, Cherry, Date",
+            "seconds": 1.38,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-1",
+            "suite": "summarize",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "City council approved a $12M, 40km bike lane network starting March; supports see reduced traffic, while businesses fear loss of parking.",
+            "seconds": 3.28,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-2",
+            "suite": "summarize",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "Marie Curie won Nobel Prizes in Physics (1903) and Chemistry (1911), discovering polonium and radium, and remains the sole person to win Nobels in two different sciences.",
+            "seconds": 4.5,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-3",
+            "suite": "summarize",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "This blender is powerful with excellent ice-crushing ability but is noisy and has a difficult-to-remove lid, earning it four out of five stars overall.",
+            "seconds": 3.19,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-4",
+            "suite": "summarize",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "Action items: Alice - send budget draft by Friday; Bob - book venue. Changed date: Launch from June 5 to June 12.",
+            "seconds": 3.17,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-5",
+            "suite": "summarize",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "Apollo 11 launched on July 16, 1969; Armstrong and Aldrin landed on the Moon on July 20; the trio returned on July 24.",
+            "seconds": 4.05,
+            "truncated": false
+          }
+        ]
+      }
+    },
+    {
+      "model": "llama3.1:8b",
+      "speed": {
+        "model": "llama3.1:8b",
+        "runs": 3,
+        "gen_tps_median": 10.744709070213316,
+        "gen_tps_min": 10.726341775271575,
+        "gen_tps_max": 10.750981237017982,
+        "prompt_tps_median": 383.4355828220859,
+        "ttft_s_median": 0.3303419340008986,
+        "load_s_cold": 4.331732394,
+        "output_tokens": 128
+      },
+      "memory": {
+        "peak_ram_gb": 0.08,
+        "peak_vram_gb": 1.74,
+        "samples": 218
+      },
+      "offload": {
+        "total_gb": 5.22,
+        "vram_gb": 1.66,
+        "offload_pct": 68.2
+      },
+      "context": [
+        {
+          "ctx": 1024,
+          "prompt_tokens": 543,
+          "gen_tps": 10.495518721751733,
+          "prompt_tps": 388.2601018729023,
+          "ttft_s": 1.6650427654985833,
+          "peak_ram_gb": 0.42,
+          "peak_vram_gb": 1.68,
+          "offload_pct": 67.7,
+          "error": null
+        },
+        {
+          "ctx": 4096,
+          "prompt_tokens": 2098,
+          "gen_tps": 9.358938750630156,
+          "prompt_tps": 603.8578741322331,
+          "ttft_s": 3.853251080001428,
+          "peak_ram_gb": 0.2,
+          "peak_vram_gb": 1.77,
+          "offload_pct": 68.2,
+          "error": null
+        }
+      ],
+      "quality": {
+        "overall": 0.8699999999999999,
+        "seconds": 201.4,
+        "suites": {
+          "coding": {
+            "suite": "coding",
+            "score": 1.0,
+            "passed": 5,
+            "total": 5
+          },
+          "json": {
+            "suite": "json",
+            "score": 0.8,
+            "passed": 4,
+            "total": 5
+          },
+          "reasoning": {
+            "suite": "reasoning",
+            "score": 0.6,
+            "passed": 3,
+            "total": 5
+          },
+          "instruct": {
+            "suite": "instruct",
+            "score": 1.0,
+            "passed": 5,
+            "total": 5
+          },
+          "summarize": {
+            "suite": "summarize",
+            "score": 0.95,
+            "passed": 4,
+            "total": 5
+          }
+        },
+        "tasks": [
+          {
+            "task_id": "coding-1",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "5/5 tests passed",
+            "output": "```python\ndef is_palindrome(s):\n    \"\"\"\n    Returns True if the string s reads the same forwards and backwards,\n    ignoring upper/lower case, otherwise False.\n    \n    Parameters:\n    s (str): The input string to check\n    \n    Returns:\n    bool: Whether the string is a palindrome or not\n    \"\"\"\n    s = ''.join(c for c in s if c.isalnum()).lower()  # remove non-alphanumeric characters and convert",
+            "seconds": 15.48,
+            "truncated": false
+          },
+          {
+            "task_id": "coding-2",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "3/3 tests passed",
+            "output": "```python\ndef fizzbuzz(n):\n    \"\"\"\n    Returns a list of strings where 'fizz' is used for multiples of 3,\n    'buzz' for multiples of 5 and 'fizzbuzz' for multiples of both.\n    \n    Args:\n        n (int): The upper limit of the sequence.\n\n    Returns:\n        list: A list of strings representing the FizzBuzz sequence.\n    \"\"\"\n    return ['FizzBuzz' if i % 15 == 0 else 'Fizz' if i % 3 == 0 else 'B",
+            "seconds": 13.93,
+            "truncated": false
+          },
+          {
+            "task_id": "coding-3",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "5/5 tests passed",
+            "output": "```python\ndef second_largest(nums):\n    \"\"\"\n    Returns the second largest distinct value in a list of numbers.\n    \n    Args:\n        nums (list): A list of numbers.\n    \n    Returns:\n        The second largest distinct value, or None if there are fewer than two distinct values.\n    \"\"\"\n    if len(set(nums)) < 2:  # Check if there are at least two distinct values\n        return None\n    \n    max_",
+            "seconds": 20.79,
+            "truncated": false
+          },
+          {
+            "task_id": "coding-4",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "5/5 tests passed",
+            "output": "```python\ndef count_vowels(s):\n    \"\"\"\n    Returns the number of vowels in the given string.\n\n    Args:\n        s (str): The input string.\n\n    Returns:\n        int: The number of vowels in the string.\n    \"\"\"\n    return sum(1 for c in s.lower() if c in 'aeiou')\n```",
+            "seconds": 7.13,
+            "truncated": false
+          },
+          {
+            "task_id": "coding-5",
+            "suite": "coding",
+            "score": 1.0,
+            "detail": "4/4 tests passed",
+            "output": "```python\ndef flatten(lists):\n    \"\"\"\n    This function takes a list of lists as input, \n    and returns a single list with all the items in order.\n    \n    Args:\n        lists (list): A list containing other lists or non-list elements.\n        \n    Returns:\n        list: A flattened list with one level of nesting only.\n    \"\"\"\n    return [item for sublist in lists for item in (sublist if isinstan",
+            "seconds": 15.54,
+            "truncated": false
+          },
+          {
+            "task_id": "json-1",
+            "suite": "json",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "```json\n{\n  \"name\": \"Maria Lopez\",\n  \"age\": 34,\n  \"city\": \"Lisbon\"\n}\n```",
+            "seconds": 3.38,
+            "truncated": false
+          },
+          {
+            "task_id": "json-2",
+            "suite": "json",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "```json\n[\n  2,\n  3,\n  5,\n  7,\n  11\n]\n```",
+            "seconds": 3.22,
+            "truncated": false
+          },
+          {
+            "task_id": "json-3",
+            "suite": "json",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "```\n{\n  \"item\": \"notebooks\",\n  \"quantity\": 4,\n  \"price\": 2.5\n}\n```",
+            "seconds": 3.28,
+            "truncated": false
+          },
+          {
+            "task_id": "json-4",
+            "suite": "json",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "```json\n{\n    \"is_even\": false,\n    \"is_prime\": true\n}\n```",
+            "seconds": 2.8,
+            "truncated": false
+          },
+          {
+            "task_id": "json-5",
+            "suite": "json",
+            "score": 0.0,
+            "detail": "top level should be object",
+            "output": "```python\nimport json\n\ndef sort_list():\n    # Define the list to be sorted\n    numbers = [9, 2, 7, 4]\n    \n    # Sort the list in ascending order\n    sorted_numbers = sorted(numbers)\n    \n    # Create a dictionary with the key \"sorted\" and its value as the sorted list\n    result_dict = {\"sorted\": sorted_numbers}\n    \n    # Convert the dictionary to JSON format\n    json_result = json.dumps(result_d",
+            "seconds": 10.92,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-1",
+            "suite": "reasoning",
+            "score": 1.0,
+            "detail": "got '160', want 160",
+            "output": "To find out how far the train travels in 4 hours, we need to first determine its speed.\n\nSpeed = Distance / Time\n= 60 km / 1.5 hours\n= 40 km/h\n\nNow that we know the speed of the train is 40 km/h, we can calculate the distance it travels in 4 hours:\n\nDistance = Speed x Time\n= 40 km/h x 4 hours\n= 160 km\n\nAnswer: 160",
+            "seconds": 9.63,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-2",
+            "suite": "reasoning",
+            "score": 0.0,
+            "detail": "got '11', want 4",
+            "output": "Let's break it down step by step:\n\nInitially, there are 5 red balls and 3 blue balls, making a total of 8 balls.\n\nWe want to add x red balls so that exactly 75% of the balls in the box are red. This means that the number of red balls should be 75% of the total number of balls.\n\nLet's set up an equation:\n\n5 + x = 0.75(8 + x)\n\nTo solve for x, we can start by multiplying both sides by 100 to get rid ",
+            "seconds": 17.24,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-3",
+            "suite": "reasoning",
+            "score": 1.0,
+            "detail": "got 'Lee', want 'lee'",
+            "output": "Let's analyze the information:\n\n* Tom is taller than Sam, which means Sam is shorter than Tom.\n* Sam is taller than Lee, which means Lee is shorter than Sam.\n\nSo, we can conclude that Lee is the shortest person. \n\nAnswer: Lee",
+            "seconds": 5.43,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-4",
+            "suite": "reasoning",
+            "score": 1.0,
+            "detail": "got '42', want 42",
+            "output": "Let's analyze the sequence:\n\n* The difference between the first and second term is +4 (6 - 2 = 4).\n* The difference between the second and third term is also +6 (12 - 6 = 6).\n* The difference between the third and fourth term is +8 (20 - 12 = 8).\n* The difference between the fourth and fifth term is +10 (30 - 20 = 10).\n\nWe can see that the differences are increasing by 2 each time (+4, +6, +8, +10",
+            "seconds": 15.38,
+            "truncated": false
+          },
+          {
+            "task_id": "reasoning-5",
+            "suite": "reasoning",
+            "score": 0.0,
+            "detail": "no 'Answer:' line found",
+            "output": "## Step 1: Compare the whole number parts\nFirst, let's compare the numbers based on their whole number parts. We can see that option A is less than 1, while options B and D are greater than or equal to 0.7.\n\n## Step 2: Compare the decimal parts of the remaining options\nNow, we need to compare the decimal parts of the remaining options (B, C, and D). Option B has a smaller decimal part (0.07) compa",
+            "seconds": 21.62,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-1",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "- Improves cognitive function and memory consolidation\n- Enhances physical health, including reduced inflammation and a stronger immune system\n- Supports mental well-being, reducing stress and anxiety levels",
+            "seconds": 4.25,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-2",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "Cats are known for their agility and playful personalities, often exhibiting curious behavior when interacting with their human family members.",
+            "seconds": 3.0,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-3",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "the sky appears blue because of a phenomenon called scattering, where sunlight interacts with tiny molecules in the atmosphere.",
+            "seconds": 2.75,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-4",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "\"Growing Your Green Thumb: Tips and Tricks for a Thriving Garden\"",
+            "seconds": 2.37,
+            "truncated": false
+          },
+          {
+            "task_id": "instruct-5",
+            "suite": "instruct",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "Apple, Banana, Grape, Orange",
+            "seconds": 1.47,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-1",
+            "suite": "summarize",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "City council approved a 40km bike lane network, set for construction in March at $12m, with supporters citing reduced traffic and critics worrying about lost parking spaces.",
+            "seconds": 3.8,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-2",
+            "suite": "summarize",
+            "score": 0.75,
+            "detail": "failed rules: contains(radium)",
+            "output": "Marie Curie won two Nobel Prizes: one in Physics (1903) and another in Chemistry (1911), making her the first person to achieve this distinction in two separate sciences.",
+            "seconds": 4.22,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-3",
+            "suite": "summarize",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "The reviewer purchased a blender that they found to be powerful and effective at crushing ice, but was disappointed by its loud noise level and difficult-to-remove lid, earning it 4 out of 5 stars overall.",
+            "seconds": 4.49,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-4",
+            "suite": "summarize",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "Here are the action items and changed date in 40 words or less:\n\n**Action Items:**\n\n* Alice: Send budget draft by Friday\n* Bob: Book venue\n\n**Changed Date:** June 5 -> June 12 (launch date)",
+            "seconds": 5.25,
+            "truncated": false
+          },
+          {
+            "task_id": "summarize-5",
+            "suite": "summarize",
+            "score": 1.0,
+            "detail": "ok",
+            "output": "Apollo 11 launched on July 16, 1969, with Neil Armstrong and Buzz Aldrin landing on the Moon on July 20, returning to Earth on July 24.",
+            "seconds": 4.03,
+            "truncated": false
+          }
+        ]
+      }
+    }
+  ]
+}

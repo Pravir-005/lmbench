@@ -4,14 +4,14 @@
 
 | # | Model | Score | Quality | tok/s | Loaded GB | Offload | Notes |
 |---|---|---|---|---|---|---|---|
-| 1 | qwen2.5:7b | 63 | 100% | 12.8 | 4.8 | 61% |  |
-| 2 | llama3.1:8b | 62 | 100% | 12.0 | 5.2 | 63% |  |
-| 3 | deepseek-r1:7b | 60 | 95% | 12.9 | 4.8 | 61% |  |
+| 1 | qwen2.5:7b | 60 | 98% | 11.4 | 4.8 | 67% |  |
+| 2 | smollm2:135m | 59 | 49% | 228.9 | 0.3 | 0% | score reduced: quality below 60% |
+| 3 | llama3.1:8b | 54 | 87% | 10.7 | 5.2 | 68% |  |
 
 ## Generation speed by context size (tok/s)
 
-| Model | 1024 ctx | 2048 ctx |
+| Model | 1024 ctx | 4096 ctx |
 |---|---|---|
-| deepseek-r1:7b | 13.0 (58% off) | 12.3 (61% off) |
-| llama3.1:8b | 12.1 (60% off) | 11.5 (60% off) |
-| qwen2.5:7b | 13.1 (58% off) | 12.4 (61% off) |
+| smollm2:135m | 273.4 | 243.2 |
+| qwen2.5:7b | 11.2 (66% off) | 10.2 (67% off) |
+| llama3.1:8b | 10.5 (68% off) | 9.4 (68% off) |
