@@ -114,13 +114,6 @@ The weights are defaults, not truths. Adjust `--target-tps` and the profile unti
 - **The coding suite executes model-written code on your machine.** It runs in a separate process with a 10-second
   time limit and a memory limit where the OS allows, but it is not network-isolated. Run it on a machine you control.
 
-## Related tools
-
-lmbench measures models you have installed. If you want to know which models *could* run on your hardware before you
-download them, see [whichllm](https://github.com/Andyyyy64/whichllm), which estimates this from your specs and
-published benchmark results. Other Ollama benchmarking tools exist on PyPI, for example `local-inferbench` and
-`ollama-spark`; lmbench's focus is the context-scaling and offload view, deterministic task grading and a
-recommendation with explicit memory and speed limits.
 
 ## Contributing
 
