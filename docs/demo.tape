@@ -20,9 +20,9 @@ Type "lmbench models"
 Enter
 Sleep 3s
 
-Type "lmbench speed -m qwen3:4b --runs 2"
+Type "lmbench speed -m qwen2.5:7b --runs 1"
 Enter
-Sleep 25s
+Sleep 30s
 
 Type "clear"
 Enter
