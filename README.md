@@ -1,11 +1,8 @@
 # lmbench
 
 [![CI](https://github.com/Pravir-005/lmbench/actions/workflows/ci.yml/badge.svg)](https://github.com/Pravir-005/lmbench/actions/workflows/ci.yml)
-
 [![PyPI Version](https://img.shields.io/pypi/v/lmbench-llm.svg?logo=pypi&logoColor=white)](https://pypi.org/project/lmbench-llm/)
-
 [![Python Versions](https://img.shields.io/pypi/pyversions/lmbench-llm.svg?logo=python&logoColor=white)](https://pypi.org/project/lmbench-llm/)
-
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Measure which of your local LLMs works best on *your* machine.**
